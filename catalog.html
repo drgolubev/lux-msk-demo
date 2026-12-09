@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог — LUX MSK</title>
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="assets/fonts/Oranienbaum/Oranienbaum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GolosText/GolosText-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=202612091630">
+<link rel="stylesheet" href="assets/css/style.css?v=202612091630">
+<script src="config.js?v=202612091630"></script>
+<script src="content.js?v=202612091630"></script>
+</head>
+<body data-page="catalog">
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="eyebrow" id="c-eyebrow"></p>
+    <h1 class="display h-l" id="c-title"></h1>
+  </div>
+
+  <div class="toolbar">
+    <button class="caps hide-d" id="f-open"><span data-t="catalog.filters"></span> <span class="count" id="f-active"></span></button>
+    <span class="count" id="c-count"></span>
+    <label class="caps"><span class="sr">Сортировка</span>
+      <select id="sort">
+        <option value="" data-t="catalog.sort.rec"></option>
+        <option value="price-desc" data-t="catalog.sort.desc"></option>
+        <option value="price-asc" data-t="catalog.sort.asc"></option>
+      </select>
+    </label>
+  </div>
+
+  <div class="cat-layout">
+    <aside class="filters" id="filters"></aside>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<aside class="drawer drawer--left" id="f-drawer" role="dialog" aria-label="Фильтры">
+  <div class="drawer__head"><span class="caps" data-t="catalog.filters"></span><button class="x js-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="drawer__body"><div class="filters" id="filters-m"></div></div>
+  <div style="padding:16px 24px 24px;border-top:1px solid var(--line)"><button class="btn btn--dark js-close" id="f-apply"></button></div>
+</aside>
+
+<script src="assets/js/common.js?v=202612091630"></script>
+<script src="assets/js/catalog.js?v=202612091630"></script>
+</body>
+</html>

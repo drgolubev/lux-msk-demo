@@ -1,0 +1,737 @@
+[
+ {
+  "id": "saint-laurent-icare",
+  "section": "women",
+  "category": "bags",
+  "brand": "Saint Laurent",
+  "name": "Сумка-хобо Icare из замши",
+  "price": 655000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/saint-laurent-icare-1",
+   "assets/demo/products/saint-laurent-icare-2",
+   "assets/demo/products/saint-laurent-icare-3",
+   "assets/demo/products/saint-laurent-icare-4"
+  ],
+  "description": [
+   "Стеганая сумка-хобо Icare Hobo из замши от Saint Laurent.",
+   "Вместительную модель украсили металлической монограммой Кассандра, составленной из инициалов Ива Сен-Лорана.",
+   "Модель с цельнокроеной ручкой застегивается на молнию, внутри карман на молнии."
+  ]
+ },
+ {
+  "id": "bottega-veneta-liberta",
+  "section": "women",
+  "category": "bags",
+  "brand": "Bottega Veneta",
+  "name": "Сумка Liberta из гладкой кожи",
+  "price": 573000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/bottega-veneta-liberta-1",
+   "assets/demo/products/bottega-veneta-liberta-2",
+   "assets/demo/products/bottega-veneta-liberta-3",
+   "assets/demo/products/bottega-veneta-liberta-4"
+  ],
+  "description": [
+   "Черная сумка из натуральной кожи от Bottega Veneta.",
+   "Модель закрывается клапаном с плетеной петлей, которая фиксируется пряжкой на корпусе.",
+   "Длинный узкий ремень позволяет удобно расположить сумку на плече."
+  ]
+ },
+ {
+  "id": "celine-triomphe",
+  "section": "women",
+  "category": "bags",
+  "brand": "Celine",
+  "name": "Сумка Triomphe из матовой кожи",
+  "price": 490000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/celine-triomphe-1",
+   "assets/demo/products/celine-triomphe-2",
+   "assets/demo/products/celine-triomphe-3",
+   "assets/demo/products/celine-triomphe-4"
+  ],
+  "description": [
+   "Черная сумка Triomphe из гладкой матовой кожи от Celine.",
+   "Компактная модель дополнена регулируемым по длине плечевым ремнем, поэтому ее можно носить на плече или через плечо.",
+   "Внутри находятся три отделения и два кармана, один из которых застегивается на молнию.",
+   "Эффектный элемент декора — крупная застежка на клапане в форме фирменного логотипа."
+  ]
+ },
+ {
+  "id": "loro-piana-cashmere-turtleneck",
+  "section": "women",
+  "category": "clothing",
+  "brand": "Loro Piana",
+  "name": "Водолазка из кашемира",
+  "price": 156000,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/loro-piana-cashmere-turtleneck-1",
+   "assets/demo/products/loro-piana-cashmere-turtleneck-2",
+   "assets/demo/products/loro-piana-cashmere-turtleneck-3",
+   "assets/demo/products/loro-piana-cashmere-turtleneck-4"
+  ],
+  "description": [
+   "Белая базовая водолазка из мягкого кашемира от Loro Piana.",
+   "Модель полуприлегающего силуэта с длинными рукавами, рельефными манжетами, поясом и высоким воротником с отворотом.",
+   "Благодаря универсальному цвету и дизайну водолазку можно использовать для создания самых разных образов, а также экспериментировать с многослойностью."
+  ]
+ },
+ {
+  "id": "gianvito-rossi-suede-boots",
+  "section": "women",
+  "category": "shoes",
+  "brand": "Gianvito Rossi",
+  "name": "Сапоги из фактурной замши",
+  "price": 180000,
+  "sizes": [
+   "36",
+   "36.5",
+   "37",
+   "37.5",
+   "38",
+   "39",
+   "40"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/gianvito-rossi-suede-boots-1",
+   "assets/demo/products/gianvito-rossi-suede-boots-2",
+   "assets/demo/products/gianvito-rossi-suede-boots-3",
+   "assets/demo/products/gianvito-rossi-suede-boots-4"
+  ],
+  "description": [
+   "Коричневые сапоги из фактурной замши от Gianvito Rossi.",
+   "Модель с округлым мысом, толстой резиновой подошвой с низким каблуком, прямым голенищем без застежки с эмблемой-монограммой Ribbon сзади.",
+   "Характерная бархатистая фактура замши делает цвет более глубоким."
+  ]
+ },
+ {
+  "id": "gucci-blondie",
+  "section": "women",
+  "category": "bags",
+  "brand": "Gucci",
+  "name": "Сумка Blondie мини",
+  "price": 672000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/gucci-blondie-1",
+   "assets/demo/products/gucci-blondie-2",
+   "assets/demo/products/gucci-blondie-3",
+   "assets/demo/products/gucci-blondie-4"
+  ],
+  "description": [
+   "Миниатюрную сумку Blondie с закругленными углами и контрастной прострочкой выполнили из гладкой матовой кожи.",
+   "Аксессуар с короткой ручкой и съемным плечевым ремнем можно носить разными способами.",
+   "Откидной клапан с магнитной застежкой украсили крупным логотипом бренда. Внутри — карман на молнии."
+  ]
+ },
+ {
+  "id": "brunello-cucinelli-silk-shirt",
+  "section": "women",
+  "category": "clothing",
+  "brand": "Brunello Cucinelli",
+  "name": "Шёлковая рубашка с принтом",
+  "price": 208000,
+  "sizes": [
+   "XS",
+   "S",
+   "M",
+   "L"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/brunello-cucinelli-silk-shirt-1",
+   "assets/demo/products/brunello-cucinelli-silk-shirt-2",
+   "assets/demo/products/brunello-cucinelli-silk-shirt-3",
+   "assets/demo/products/brunello-cucinelli-silk-shirt-4"
+  ],
+  "description": [
+   "Рубашка из шелка с принтом в зелёных тонах от Brunello Cucinelli.",
+   "Модель свободного кроя с рукавами длины 1/2, манжетами, отложным воротником, нагрудным накладным карманом, застежкой на пуговицы."
+  ]
+ },
+ {
+  "id": "saint-laurent-tote",
+  "section": "women",
+  "category": "bags",
+  "brand": "Saint Laurent",
+  "name": "Сумка-тоут из зернистой кожи",
+  "price": 585000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/saint-laurent-tote-1",
+   "assets/demo/products/saint-laurent-tote-2",
+   "assets/demo/products/saint-laurent-tote-3",
+   "assets/demo/products/saint-laurent-tote-4"
+  ],
+  "description": [
+   "Черная сумка-тоут из зернистой кожи от Saint Laurent.",
+   "Модель с двумя длинными цельнокроеными ручками, внутренним карманом на молнии и ремешком с пряжкой в виде монограммы Кассандра.",
+   "Благодаря специальной выделке кожа долго не изнашивается и отлично выдерживает сильные нагрузки."
+  ]
+ },
+ {
+  "id": "prada-leather-tote",
+  "section": "women",
+  "category": "bags",
+  "brand": "Prada",
+  "name": "Сумка-шоппер из зернистой кожи",
+  "price": 604000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/prada-leather-tote-1",
+   "assets/demo/products/prada-leather-tote-2",
+   "assets/demo/products/prada-leather-tote-3",
+   "assets/demo/products/prada-leather-tote-4"
+  ],
+  "description": [
+   "Чёрная (Nero) сумка-шоппер Prada из зернистой кожи.",
+   "Трапециевидный корпус на молнии, две высокие ручки с регулировкой и кожаная подвеска-брелок.",
+   "Плотная кожа держит форму и не проседает даже с ноутбуком внутри.",
+   "Подкладка из фирменного жаккарда с логотипом, золотистая фурнитура, сделано в Италии.",
+   "Берите её в офис с костюмом или носите с джинсами и тренчем в городе."
+  ]
+ },
+ {
+  "id": "bottega-veneta-brown-small",
+  "section": "women",
+  "category": "bags",
+  "brand": "Bottega Veneta",
+  "name": "Сумка Brown Small из мягкой кожи",
+  "price": 229000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/bottega-veneta-brown-small-1",
+   "assets/demo/products/bottega-veneta-brown-small-2",
+   "assets/demo/products/bottega-veneta-brown-small-3",
+   "assets/demo/products/bottega-veneta-brown-small-4"
+  ],
+  "description": [
+   "Сумка из бархатистой натуральной кожи от Bottega Veneta.",
+   "Свое лаконичное название модель берет от лаконичных цвета и дизайна: небольшая коричневая сумка в минималистичном стиле с двойными верхними ручками для носки и открытым основным отделением.",
+   "Внутрь аксессуара с тисненым логотипом бренда спереди поместятся телефон, кошелёк и солнцезащитные очки."
+  ]
+ },
+ {
+  "id": "miu-miu-corduroy-backpack",
+  "section": "women",
+  "category": "bags",
+  "brand": "Miu Miu",
+  "name": "Рюкзак из вельвета",
+  "price": 296000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/miu-miu-corduroy-backpack-1",
+   "assets/demo/products/miu-miu-corduroy-backpack-2",
+   "assets/demo/products/miu-miu-corduroy-backpack-3",
+   "assets/demo/products/miu-miu-corduroy-backpack-4"
+  ],
+  "description": [
+   "Бежевый рюкзак из вельвета от Miu Miu.",
+   "Модель с основным отделением на кулиске-утяжке под откидным клапаном, тремя накладными карманами снаружи, карманом на молнии внутри, верхней ручкой для носки, регулируемыми плечевыми ремнями, логотипом бренда в тон."
+  ]
+ },
+ {
+  "id": "gianvito-rossi-ankle-boots",
+  "section": "women",
+  "category": "shoes",
+  "brand": "Gianvito Rossi",
+  "name": "Ботильоны из тиснёной кожи",
+  "price": 96000,
+  "sizes": [
+   "36",
+   "36.5",
+   "37",
+   "37.5",
+   "38",
+   "39",
+   "40"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/gianvito-rossi-ankle-boots-1",
+   "assets/demo/products/gianvito-rossi-ankle-boots-2",
+   "assets/demo/products/gianvito-rossi-ankle-boots-3",
+   "assets/demo/products/gianvito-rossi-ankle-boots-4"
+  ],
+  "description": [
+   "Модель с открытым закругленным мысом, высоким каблуком-шпилькой, обтянутым кожей, внутренней отделкой из натуральной кожи.",
+   "Глубокий вырез на подъеме подчеркивает щиколотку и визуально удлиняет ноги."
+  ]
+ },
+ {
+  "id": "saint-laurent-tribute-slides",
+  "section": "women",
+  "category": "shoes",
+  "brand": "Saint Laurent",
+  "name": "Шлёпанцы Tribute из кожи",
+  "price": 103000,
+  "sizes": [
+   "36",
+   "36.5",
+   "37",
+   "37.5",
+   "38",
+   "39",
+   "40"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/saint-laurent-tribute-slides-1",
+   "assets/demo/products/saint-laurent-tribute-slides-2",
+   "assets/demo/products/saint-laurent-tribute-slides-3",
+   "assets/demo/products/saint-laurent-tribute-slides-4"
+  ],
+  "description": [
+   "Черные шлепанцы Tribute из мягкой матовой кожи от Saint Laurent.",
+   "Модель с открытым квадратным мысом, союзкой из переплетенных ремешков и гибкой подошвой с низким каблуком.",
+   "Шлепанцы будут уместны и в курортных аутфитах, и в летних городских образах."
+  ]
+ },
+ {
+  "id": "prada-nylon-snow-boots",
+  "section": "women",
+  "category": "shoes",
+  "brand": "Prada",
+  "name": "Стёганые ботинки из нейлона",
+  "price": 187000,
+  "sizes": [
+   "36",
+   "36.5",
+   "37",
+   "37.5",
+   "38",
+   "39",
+   "40"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/prada-nylon-snow-boots-1",
+   "assets/demo/products/prada-nylon-snow-boots-2",
+   "assets/demo/products/prada-nylon-snow-boots-3",
+   "assets/demo/products/prada-nylon-snow-boots-4"
+  ],
+  "description": [
+   "Чёрные (Nero) зимние ботинки-луноходы Prada из стёганого нейлона.",
+   "Стёганый верх собран кулиской со стоппером, шнуровка через тканевые петли, рифлёная платформа-протектор.",
+   "Нейлон не боится снега и слякоти, а мягкая флисовая подкладка держит тепло в мороз.",
+   "Треугольная металлическая табличка Prada сбоку и отделка сафьяно, сделано в Италии.",
+   "Носите с пуховиком и джинсами в снегопад или с тёплыми брюками на загородных выходных."
+  ]
+ },
+ {
+  "id": "brunello-cucinelli-jeans",
+  "section": "women",
+  "category": "clothing",
+  "brand": "Brunello Cucinelli",
+  "name": "Джинсы с высокой посадкой",
+  "price": 80000,
+  "sizes": [
+   "25",
+   "26",
+   "27",
+   "28",
+   "29"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/brunello-cucinelli-jeans-1",
+   "assets/demo/products/brunello-cucinelli-jeans-2",
+   "assets/demo/products/brunello-cucinelli-jeans-3",
+   "assets/demo/products/brunello-cucinelli-jeans-4"
+  ],
+  "description": [
+   "Синие джинсы из выбеленного хлопка от Brunello Cucinelli.",
+   "Модель прямого кроя с высокой посадкой, поясом со шлевками, прорезными и накладными карманами, застежкой на молнию и пуговицу, нашивкой с логотипом бренда сзади, декоративными выбеленными заломами."
+  ]
+ },
+ {
+  "id": "chanel-black-sunglasses",
+  "section": "women",
+  "category": "accessories",
+  "brand": "Chanel",
+  "name": "Солнцезащитные очки из ацетата",
+  "price": 67000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/chanel-black-sunglasses-1",
+   "assets/demo/products/chanel-black-sunglasses-2",
+   "assets/demo/products/chanel-black-sunglasses-3"
+  ],
+  "description": [
+   "Солнцезащитные очки черного цвета из ацетата от Chanel.",
+   "Модель с широкой оправой, которая повторяет форму линз, одинарным мостом, нерегулируемыми носовыми упорами, широкими дужками с логотипом бренда.",
+   "Очки Chanel — незаменимый модный аксессуар — олицетворяют элегантность и женственность."
+  ]
+ },
+ {
+  "id": "dior-sunglasses",
+  "section": "women",
+  "category": "accessories",
+  "brand": "Dior",
+  "name": "Солнцезащитные очки",
+  "price": 50000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/dior-sunglasses-1",
+   "assets/demo/products/dior-sunglasses-2",
+   "assets/demo/products/dior-sunglasses-3"
+  ],
+  "description": [
+   "Солнечные очки с затемненными линзами от Dior.",
+   "Модель с широкой оправой, одинарным мостом, нерегулируемыми носовыми упорами, широкими дужками и логотипом.",
+   "Изделие дополнит повседневные образы и защитит глаза от солнечных лучей."
+  ]
+ },
+ {
+  "id": "kiton-wool-coat",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Kiton",
+  "name": "Пальто из шерсти",
+  "price": 705000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/kiton-wool-coat-1",
+   "assets/demo/products/kiton-wool-coat-2",
+   "assets/demo/products/kiton-wool-coat-3",
+   "assets/demo/products/kiton-wool-coat-4"
+  ],
+  "description": [
+   "Темно-синее пальто из шерсти от Kiton.",
+   "Модель прямого кроя с длинными рукавами, отложным воротником, прорезными карманами и застежкой на пуговицы.",
+   "Высокая шлица сзади позволяет комфортно передвигаться и сидеть."
+  ]
+ },
+ {
+  "id": "loro-piana-open-walk",
+  "section": "men",
+  "category": "shoes",
+  "brand": "Loro Piana",
+  "name": "Лоферы Open Walk из замши",
+  "price": 201000,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/loro-piana-open-walk-1",
+   "assets/demo/products/loro-piana-open-walk-2",
+   "assets/demo/products/loro-piana-open-walk-3",
+   "assets/demo/products/loro-piana-open-walk-4"
+  ],
+  "description": [
+   "Высокие лоферы из фактурной замши в бежевом цвете от Loro Piana.",
+   "Модель с округлым мысом, форму которого подчеркивает объемный декоративный шов, гибкой резиновой подошвой, низким каблуком, внутренней отделкой из натуральной кожи.",
+   "Лоферы отлично впишутся в повседневный образ, а цвет поможет подчеркнуть бархатистую фактуру замши."
+  ]
+ },
+ {
+  "id": "loro-piana-silk-jacket",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Loro Piana",
+  "name": "Куртка из шёлка",
+  "price": 912000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/loro-piana-silk-jacket-1",
+   "assets/demo/products/loro-piana-silk-jacket-2",
+   "assets/demo/products/loro-piana-silk-jacket-3",
+   "assets/demo/products/loro-piana-silk-jacket-4"
+  ],
+  "description": [
+   "Куртка из шелка в цвете хаки от Loro Piana.",
+   "Модель прямого кроя с длинными рукавами, воротником-стойкой, прорезными карманами, застежкой на молнию и кнопки.",
+   "Куртка дополнит повседневные образы с удобными джинсами и кедами."
+  ]
+ },
+ {
+  "id": "zegna-cashmere-jumper",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Zegna",
+  "name": "Джемпер из кашемира и шёлка",
+  "price": 273000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/zegna-cashmere-jumper-1",
+   "assets/demo/products/zegna-cashmere-jumper-2"
+  ],
+  "description": [
+   "Коричневый джемпер фактурной вязки из мягкого кашемира с добавлением шелка и мохера от Zegna.",
+   "Модель прямого кроя с длинными рукавами, рельефными манжетами, поясом и отделкой круглого выреза горловины.",
+   "Кашемир в составе обеспечивает комфортное тепло, а шелк препятствует образованию катышков, позволяет изделию хорошо держать форму и не вытягиваться."
+  ]
+ },
+ {
+  "id": "saint-laurent-leather-jacket",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Saint Laurent",
+  "name": "Кожаная куртка-косуха",
+  "price": 440000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": true,
+  "images": [
+   "assets/demo/products/saint-laurent-leather-jacket-1",
+   "assets/demo/products/saint-laurent-leather-jacket-2",
+   "assets/demo/products/saint-laurent-leather-jacket-3",
+   "assets/demo/products/saint-laurent-leather-jacket-4"
+  ],
+  "description": [
+   "Черная утепленная куртка-косуха из мягкой кожи от Saint Laurent.",
+   "Модель полуприлегающего силуэта с длинными рукавами и втачными молниями, прорезными карманами, лацканами и отложным воротником, погонами на плечах, застежкой на молнию по косой."
+  ]
+ },
+ {
+  "id": "santoni-chelsea",
+  "section": "men",
+  "category": "shoes",
+  "brand": "Santoni",
+  "name": "Челси из замши",
+  "price": 105000,
+  "sizes": [
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/santoni-chelsea-1",
+   "assets/demo/products/santoni-chelsea-2",
+   "assets/demo/products/santoni-chelsea-3",
+   "assets/demo/products/santoni-chelsea-4"
+  ],
+  "description": [
+   "Коричневые челси из натуральной замши от Santoni.",
+   "Модель с закругленным мысом, эластичными вставками из текстиля по бокам, толстой подошвой и низким каблуком, внутренней отделкой из натуральной кожи и текстиля."
+  ]
+ },
+ {
+  "id": "prada-re-nylon-crossbody",
+  "section": "men",
+  "category": "bags",
+  "brand": "Prada",
+  "name": "Сумка кросс-боди из Re-Nylon",
+  "price": 270000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/prada-re-nylon-crossbody-1",
+   "assets/demo/products/prada-re-nylon-crossbody-2",
+   "assets/demo/products/prada-re-nylon-crossbody-3",
+   "assets/demo/products/prada-re-nylon-crossbody-4"
+  ],
+  "description": [
+   "Чёрная сумка кросс-боди Prada из фирменного Re-Nylon.",
+   "Компактный прямоугольный корпус, отделение на молнии, накладной карман, треугольная эмалевая плашка и кожаная отделка Saffiano.",
+   "Регенерированный нейлон ECONYL держит форму, не боится дождя и служит годами.",
+   "Кожаная верхняя ручка, съёмный ремень с жаккардовым логотипом, металлические карабины, итальянская сборка.",
+   "Носите с бомбером и джинсами или добавьте к костюму в дороге."
+  ]
+ },
+ {
+  "id": "brunello-cucinelli-silk-polo",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Brunello Cucinelli",
+  "name": "Поло из шёлка и хлопка",
+  "price": 117000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/brunello-cucinelli-silk-polo-1",
+   "assets/demo/products/brunello-cucinelli-silk-polo-2",
+   "assets/demo/products/brunello-cucinelli-silk-polo-3",
+   "assets/demo/products/brunello-cucinelli-silk-polo-4"
+  ],
+  "description": [
+   "Серое поло из мягкого трикотажа купажированного состава от Brunello Cucinelli.",
+   "Модель полуприлегающего силуэта с короткими рукавами, рельефными манжетами и поясом, отложным воротником, застежкой на пуговицы.",
+   "Поло заменит традиционную офисную рубашку в нестрогом офисном дресс-коде или дополнит повседневный комплект с джинсами."
+  ]
+ },
+ {
+  "id": "brunello-cucinelli-trousers",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Brunello Cucinelli",
+  "name": "Брюки Tailor Fit из хлопка",
+  "price": 119000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/brunello-cucinelli-trousers-1",
+   "assets/demo/products/brunello-cucinelli-trousers-2",
+   "assets/demo/products/brunello-cucinelli-trousers-3",
+   "assets/demo/products/brunello-cucinelli-trousers-4"
+  ],
+  "description": [
+   "Белые брюки из хлопка от Brunello Cucinelli.",
+   "Модель стандартного кроя и посадки с поясом со шлевками, защипами, прорезными карманами, застежкой на молнию и пуговицу.",
+   "Пояс незначительно регулируется по объёму слайдерами."
+  ]
+ },
+ {
+  "id": "tom-ford-denim-shirt",
+  "section": "men",
+  "category": "clothing",
+  "brand": "Tom Ford",
+  "name": "Джинсовая рубашка",
+  "price": 86000,
+  "sizes": [
+   "46",
+   "48",
+   "50",
+   "52",
+   "54"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/tom-ford-denim-shirt-1",
+   "assets/demo/products/tom-ford-denim-shirt-2",
+   "assets/demo/products/tom-ford-denim-shirt-3",
+   "assets/demo/products/tom-ford-denim-shirt-4"
+  ],
+  "description": [
+   "Синяя рубашка из хлопкового денима от Tom Ford.",
+   "Модель стандартного кроя с длинными рукавами, манжетами, отложным воротником, нагрудными накладными карманами, застежкой на кнопки.",
+   "Рубашка дополнит повседневные образы с джинсами и базовой футболкой."
+  ]
+ },
+ {
+  "id": "loro-piana-cashmere-gloves",
+  "section": "men",
+  "category": "accessories",
+  "brand": "Loro Piana",
+  "name": "Перчатки из бэби-кашемира",
+  "price": 91000,
+  "sizes": [
+   "S",
+   "M",
+   "L"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/loro-piana-cashmere-gloves-1",
+   "assets/demo/products/loro-piana-cashmere-gloves-2"
+  ],
+  "description": [
+   "Бордовые перчатки из мягкого бэби-кашемира от Loro Piana.",
+   "Модель классической формы с указательным и большим пальцами, совместимыми с сенсорным экраном, рельефными манжетами и кожаной нашивкой с логотипом бренда.",
+   "Универсальные перчатки на холодный сезон, которые легко впишутся в образы с пальто, жилетами или пуховиками."
+  ]
+ },
+ {
+  "id": "brunello-cucinelli-wallet",
+  "section": "men",
+  "category": "accessories",
+  "brand": "Brunello Cucinelli",
+  "name": "Портмоне из кожи",
+  "price": 63000,
+  "sizes": [
+   "Один размер"
+  ],
+  "isNew": false,
+  "images": [
+   "assets/demo/products/brunello-cucinelli-wallet-1",
+   "assets/demo/products/brunello-cucinelli-wallet-2",
+   "assets/demo/products/brunello-cucinelli-wallet-3",
+   "assets/demo/products/brunello-cucinelli-wallet-4"
+  ],
+  "description": [
+   "Черное портмоне из натуральной кожи от Brunello Cucinelli.",
+   "Передняя панель декорирована тисненым логотипом марки, внутри предусмотрены отделения для банкнот, слоты для банковских карт и визиток, карман для монет."
+  ]
+ }
+]
