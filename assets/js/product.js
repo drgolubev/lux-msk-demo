@@ -4,7 +4,8 @@
   var id = L.param('id');
 
   L.products().then(function (all) {
-    var p = all.filter(function (x) { return x.id === id; })[0] || all[0];
+    var p = all.filter(function (x) { return x.id === id; })[0];
+    if (!p) { document.querySelector('main') ? document.querySelector('main').innerHTML = '<div class="empty" style="padding:120px 20px;text-align:center"><h2 class="display h-m">Товар скоро появится</h2><p class="lead">Каталог обновляется. Обновите страницу через минуту.</p></div>' : location.reload(); return; }
     var one = p.sizes.length === 1;
     var size = one ? p.sizes[0] : '';
     document.title = p.brand + ' — ' + p.name + ' — ' + S.name;

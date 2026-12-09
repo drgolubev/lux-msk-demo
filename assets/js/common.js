@@ -52,7 +52,7 @@
   /* ---------- products ---------- */
   var _p;
   function products() {
-    if (!_p) _p = fetch('products.json').then(function (r) { return r.json(); });
+    if (!_p) _p = fetch('products.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
     return _p;
   }
   function img(base, w) { return /\.(jpe?g|png|webp)$/i.test(base) ? base : base + '-' + w + '.webp'; }
