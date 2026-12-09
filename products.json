@@ -1,5 +1,29 @@
 [
   {
+    "id": "herme-birkin-202612100205-1f33",
+    "section": "women",
+    "category": "clothing",
+    "brand": "Hermè Birkin",
+    "name": "Одежда",
+    "price": 750000,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "isNew": true,
+    "images": [
+      "assets/products/u5554348173/0000000023.jpg",
+      "assets/products/u5554348173/0000000026.jpg",
+      "assets/products/u5554348173/0000000027.jpg"
+    ],
+    "description": [
+      "Наличие размера и цвета уточняйте у менеджера."
+    ],
+    "addedBy": "5554348173",
+    "addedAt": "2026-12-09T23:05:07.102Z"
+  },
+  {
     "id": "saint-laurent-icare",
     "section": "women",
     "category": "bags",
