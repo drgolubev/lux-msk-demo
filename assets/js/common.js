@@ -55,8 +55,8 @@
     if (!_p) _p = fetch('products.json').then(function (r) { return r.json(); });
     return _p;
   }
-  function img(base, w) { return base + '-' + w + '.webp'; }
-  function srcset(base) { return img(base, 600) + ' 600w, ' + img(base, 900) + ' 900w'; }
+  function img(base, w) { return /\.(jpe?g|png|webp)$/i.test(base) ? base : base + '-' + w + '.webp'; }
+  function srcset(base) { return /\.(jpe?g|png|webp)$/i.test(base) ? base : img(base, 600) + ' 600w, ' + img(base, 900) + ' 900w'; }
 
   function card(p, opts) {
     opts = opts || {};
