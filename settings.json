@@ -1,0 +1,12 @@
+{
+  "contacts": {
+    "phone": "+7 (495) 000-00-00",
+    "phoneRaw": "+74950000000",
+    "telegram": "luxmsk",
+    "whatsapp": "74950000000",
+    "email": "hello@luxmsk.ru",
+    "address": "Москва, [адрес]",
+    "hours": "[Часы работы]"
+  },
+  "topbar": "Доставка по Москве в день заказа"
+}

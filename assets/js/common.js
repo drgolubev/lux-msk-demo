@@ -55,8 +55,8 @@
     if (!_p) _p = fetch('products.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
     return _p;
   }
-  function img(base, w) { return /\.(jpe?g|png|webp)$/i.test(base) ? base : base + '-' + w + '.webp'; }
-  function srcset(base) { return /\.(jpe?g|png|webp)$/i.test(base) ? base : img(base, 600) + ' 600w, ' + img(base, 900) + ' 900w'; }
+  function img(base, w) { base = /^https?:/i.test(base) ? base : String(base || '').replace(/^\/+/, ''); return /\.(jpe?g|png|webp|gif|avif)$/i.test(base) ? base : base + '-' + w + '.webp'; }
+  function srcset(base) { var b = img(base, 600); return /-600\.webp$/.test(b) ? b + ' 600w, ' + img(base, 900) + ' 900w' : b; }
 
   function card(p, opts) {
     opts = opts || {};
@@ -93,7 +93,7 @@
     top.innerHTML =
       '<div class="topbar"><div class="wrap">' +
         '<span class="tb-l">' + esc(C.phone) + '</span>' +
-        '<span class="tb-c">' + T.topbar.delivery + '</span>' +
+        '<span class="tb-c">' + esc(S.topbar || T.topbar.delivery) + '</span>' +
         '<a class="tb-r" href="' + tgLink() + '" target="_blank" rel="noopener">Telegram</a>' +
       '</div></div>' +
       '<header class="header"><div class="wrap">' +

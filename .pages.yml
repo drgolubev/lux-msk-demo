@@ -1,0 +1,96 @@
+# Админка сайта LUX MSK (Pages CMS, app.pagescms.org).
+# Ветка, с которой работает сайт: gh-pages.
+media:
+  - name: photos
+    label: Фото товаров
+    input: assets/uploads
+    output: /assets/uploads
+
+content:
+  - name: products
+    label: Товары
+    type: file
+    path: products.json
+    list: true
+    fields:
+      - name: id
+        label: Код товара (для ссылки)
+        type: string
+        required: true
+        description: 'Латиницей, без пробелов, например `dior-lady-black`. У каждого товара свой. Менять у старых товаров не нужно.'
+      - name: brand
+        label: Бренд
+        type: string
+        required: true
+      - name: name
+        label: Название
+        type: string
+        required: true
+        description: 'Например: Сумка Birkin 30 из кожи крокодила'
+      - name: price
+        label: Цена, ₽
+        type: number
+        required: true
+      - name: section
+        label: Раздел
+        type: select
+        required: true
+        options:
+          values:
+            - { value: women, label: Женское }
+            - { value: men, label: Мужское }
+      - name: category
+        label: Категория
+        type: select
+        required: true
+        options:
+          values:
+            - { value: bags, label: Сумки }
+            - { value: shoes, label: Обувь }
+            - { value: clothing, label: Одежда }
+            - { value: accessories, label: Аксессуары }
+      - name: sizes
+        label: Размеры
+        type: string
+        list: true
+        description: 'Каждый размер отдельной строкой: M, L, 40, 41… Для сумок — «Один размер».'
+      - name: isNew
+        label: Показывать в «Новинках»
+        type: boolean
+        default: true
+      - name: images
+        label: Фото (первое — обложка)
+        type: image
+        list: true
+        options:
+          media: photos
+      - name: description
+        label: Описание (каждый абзац отдельно)
+        type: text
+        list: true
+      - name: addedBy
+        type: string
+        hidden: true
+      - name: addedAt
+        type: string
+        hidden: true
+
+  - name: settings
+    label: Контакты и шапка
+    type: file
+    path: settings.json
+    fields:
+      - name: contacts
+        label: Контакты
+        type: object
+        fields:
+          - { name: phone, label: 'Телефон (как показывать)', type: string }
+          - { name: phoneRaw, label: 'Телефон для звонка (+7…, только цифры)', type: string }
+          - { name: telegram, label: 'Telegram (ник без @)', type: string }
+          - { name: whatsapp, label: 'WhatsApp (номер, только цифры)', type: string }
+          - { name: email, label: Почта, type: string }
+          - { name: address, label: Адрес, type: string }
+          - { name: hours, label: Часы работы, type: string }
+      - name: topbar
+        label: Строка в самом верху сайта
+        type: string
