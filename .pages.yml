@@ -95,3 +95,25 @@ content:
       - name: topbar
         label: Строка в самом верху сайта
         type: string
+
+  - name: look
+    label: Образ недели
+    type: file
+    path: look.json
+    fields:
+      - name: updatedAt
+        label: Обновлён
+        type: string
+        readonly: true
+      - name: women
+        label: Женский образ
+        type: object
+        fields:
+          - { name: text, label: 'Текст (1–2 предложения)', type: text }
+          - { name: items, label: 'Вещи — коды товаров (3–4 шт.)', type: string, list: true }
+      - name: men
+        label: Мужской образ
+        type: object
+        fields:
+          - { name: text, label: 'Текст (1–2 предложения)', type: text }
+          - { name: items, label: 'Вещи — коды товаров (3–4 шт.)', type: string, list: true }

@@ -1,0 +1,21 @@
+{
+  "updatedAt": "2026-12-10",
+  "women": {
+    "text": "",
+    "items": [
+      "loro-piana-cashmere-turtleneck",
+      "bottega-veneta-liberta",
+      "gianvito-rossi-ankle-boots",
+      "chanel-black-sunglasses"
+    ]
+  },
+  "men": {
+    "text": "",
+    "items": [
+      "tom-ford-denim-shirt",
+      "brunello-cucinelli-trousers",
+      "santoni-chelsea",
+      "prada-re-nylon-crossbody"
+    ]
+  }
+}
