@@ -3,8 +3,8 @@
 media:
   - name: photos
     label: Фото товаров
-    input: assets/uploads
-    output: /assets/uploads
+    input: assets
+    output: assets
 
 content:
   - name: products
@@ -62,6 +62,7 @@ content:
         label: Фото (первое — обложка)
         type: image
         list: true
+        description: 'Новые фото загружайте в папку products/uploads (кнопка «Add item» → загрузить).'
         options:
           media: photos
       - name: description
