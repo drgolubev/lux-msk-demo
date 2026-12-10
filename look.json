@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-10 14:21",
   "women": {
-    "text": "",
+    "text": "Образ собран из шёлковой рубашки с принтом в зелёных тонах и джинсов с высокой посадкой, которые уравновешивают его спокойным денимом. Коричневые замшевые сапоги и сумка Brown Small из мягкой кожи создают мягкую тональную линию для осенних дней.",
     "items": [
-      "loro-piana-cashmere-turtleneck",
-      "bottega-veneta-liberta",
-      "gianvito-rossi-ankle-boots",
-      "chanel-black-sunglasses"
+      "brunello-cucinelli-silk-shirt",
+      "brunello-cucinelli-jeans",
+      "gianvito-rossi-suede-boots",
+      "bottega-veneta-brown-small"
     ]
   },
   "men": {
-    "text": "",
+    "text": "Образ собран из коричневого джемпера Zegna и белых хлопковых брюк Brunello Cucinelli. Замшевые лоферы Loro Piana в бежевом тоне и бордовые перчатки из бэби-кашемира завершают его.",
     "items": [
-      "tom-ford-denim-shirt",
+      "zegna-cashmere-jumper",
       "brunello-cucinelli-trousers",
-      "santoni-chelsea",
-      "prada-re-nylon-crossbody"
+      "loro-piana-open-walk",
+      "loro-piana-cashmere-gloves"
     ]
   }
 }
