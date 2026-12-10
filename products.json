@@ -2,22 +2,20 @@
   {
     "id": "herme-birkin-202612100205-1f33",
     "section": "women",
-    "category": "clothing",
-    "brand": "Hermè Birkin",
-    "name": "Одежда",
+    "category": "bags",
+    "brand": "Hermès",
+    "name": "Сумка Birkin 30 из кожи крокодила",
     "price": 750000,
     "sizes": [
-      "M",
-      "L",
-      "XL"
+      "Один размер"
     ],
     "isNew": true,
     "images": [
-      "assets/products/u5554348173/0000000023.jpg",
-      "assets/products/u5554348173/0000000026.jpg",
-      "assets/products/u5554348173/0000000027.jpg"
+      "assets/products/u5554348173/0000000026.jpg"
     ],
     "description": [
+      "Сумка Birkin 30 из матовой кожи крокодила глубокого синего оттенка с золотистой фурнитурой.",
+      "Классический силуэт с клапаном, замком-пряжкой и подвеской-клошетом.",
       "Наличие размера и цвета уточняйте у менеджера."
     ],
     "addedBy": "5554348173",
