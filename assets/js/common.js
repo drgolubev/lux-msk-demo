@@ -85,7 +85,7 @@
     var cat = param('category');
     var nav = '<a href="catalog.html?section=' + sec + '&new=1"' + (param('new') ? ' class="on"' : '') + '>' + N.newIn + '</a>' +
       S.categories.map(function (c) { return '<a href="catalog.html?section=' + sec + '&category=' + c.id + '"' + (page === 'catalog' && cat === c.id ? ' class="on"' : '') + '>' + c.title + '</a>'; }).join('') +
-      '<a href="index.html#brands">' + N.brands + '</a><a class="accent" href="index.html#concierge">' + N.toOrder + '</a>';
+      '<a href="home.html#brands">' + N.brands + '</a><a class="accent" href="home.html#concierge">' + N.toOrder + '</a>';
     var noTab = page === 'start'; // на обложке раздел ещё не выбран
     var tabs = '<a class="tab' + (sec === 'women' && !noTab ? ' on' : '') + '" data-section="women" href="#">' + N.women + '</a>' +
       '<a class="tab' + (sec === 'men' && !noTab ? ' on' : '') + '" data-section="men" href="#">' + N.men + '</a>';
@@ -127,8 +127,8 @@
     foot.className = 'footer';
     foot.innerHTML = '<div class="wrap"><div class="footer__top">' +
       '<div><a class="logo" href="index.html">' + logoHTML() + '</a><p class="footer__note">' + FT.note + '</p></div>' +
-      '<div><h4>' + FT.catalog + '</h4><ul>' + S.categories.map(function (c) { return '<li><a href="catalog.html?category=' + c.id + '">' + c.title + '</a></li>'; }).join('') + '<li><a href="index.html#brands">' + N.brands + '</a></li></ul></div>' +
-      '<div><h4>' + FT.buyers + '</h4><ul><li><a href="index.html#concierge">' + FT.toOrder + '</a></li><li><a href="index.html#contacts">' + FT.delivery + '</a></li><li><a href="catalog.html?fav=1">' + N.favorites + '</a></li></ul></div>' +
+      '<div><h4>' + FT.catalog + '</h4><ul>' + S.categories.map(function (c) { return '<li><a href="catalog.html?category=' + c.id + '">' + c.title + '</a></li>'; }).join('') + '<li><a href="home.html#brands">' + N.brands + '</a></li></ul></div>' +
+      '<div><h4>' + FT.buyers + '</h4><ul><li><a href="home.html#concierge">' + FT.toOrder + '</a></li><li><a href="home.html#contacts">' + FT.delivery + '</a></li><li><a href="catalog.html?fav=1">' + N.favorites + '</a></li></ul></div>' +
       '<div><h4>' + FT.contact + '</h4><ul><li><a href="tel:' + C.phoneRaw + '">' + esc(C.phone) + '</a></li><li><a href="' + tgLink() + '" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://wa.me/' + C.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:' + C.email + '">' + esc(C.email) + '</a></li></ul></div>' +
       '</div><div class="footer__bot"><span>© ' + new Date().getFullYear() + ' ' + esc(S.name) + '</span><span>' + FT.city + '</span></div></div>';
     document.body.appendChild(foot);
@@ -234,7 +234,7 @@
         e.preventDefault(); setSection(tab.dataset.section);
         var u = new URL(location.href);
         if (document.body.dataset.page === 'product') u = new URL('catalog.html', location.href);
-        if (document.body.dataset.page === 'start') u = new URL(S.homePage || 'index.html', location.href);
+        if (document.body.dataset.page === 'start') u = new URL(S.homePage || 'home.html', location.href);
         u.searchParams.set('section', tab.dataset.section);
         location.href = u.toString().replace(/#$/, '');
         return;

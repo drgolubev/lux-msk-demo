@@ -4,155 +4,77 @@
 <meta charset="utf-8">
 <script src="assets/js/gate.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LUX MSK — новые вещи домов моды в Москве</title>
-<meta name="description" content="Сумки, обувь, одежда и аксессуары Chanel, Hermès, Dior, Loro Piana, Brunello Cucinelli и других домов моды. Доставка по Москве в день заказа, примерка, любая вещь под заказ.">
+<title>LUX MSK — подарки домов моды к Новому году</title>
+<meta name="description" content="Подарки Chanel, Hermès, Dior, Loro Piana, Brunello Cucinelli и других домов моды в наличии в Москве. Доставка в день заказа.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="assets/fonts/Oranienbaum/Oranienbaum-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/GolosText/GolosText-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/demo/hero/hero-snow-2400.webp" media="(min-width: 901px)">
-<link rel="preload" as="image" href="assets/demo/hero/hero-snow-mobile.webp" media="(max-width: 900px)">
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=202612101420">
-<link rel="stylesheet" href="assets/css/style.css?v=202612101420">
-<script src="config.js?v=202612101420"></script>
-<script src="content.js?v=202612101420"></script>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=202612122045">
+<link rel="stylesheet" href="assets/css/style.css?v=202612122045">
+<script src="config.js?v=202612122045"></script>
+<script src="content.js?v=202612122045"></script>
 </head>
-<body data-page="home">
+<body data-page="start">
 
-<!-- Все тексты страницы — в content.js (атрибут data-t указывает, какой именно текст) -->
+<!-- Обложка сайта. Тексты и фото обложки, гид подарков — в cover.json (правится в админке: раздел «Обложка сайта»). -->
 <main>
-  <!-- 1. Первый экран: на весь экран, шапка поверх фото -->
-  <section class="hero">
+  <!-- 1. Сезонная обложка на весь экран -->
+  <section class="hero cover">
     <picture>
-      <source media="(max-width: 900px)" srcset="assets/demo/hero/hero-snow-mobile.webp">
-      <source media="(max-width: 1500px)" srcset="assets/demo/hero/hero-snow-1400.webp">
-      <img src="assets/demo/hero/hero-snow-2400.webp" alt="" fetchpriority="high">
+      <source media="(max-width: 900px)" srcset="assets/demo/hero/editorial-evening-mobile.webp" id="cover-src-m">
+      <img src="assets/demo/hero/editorial-evening-1600.webp" alt="" fetchpriority="high" id="cover-img">
     </picture>
     <div class="hero__txt">
-      <h1 class="display hero__title" data-t="hero.title"></h1>
-      <p class="hero__sub" data-t="hero.text"></p>
-      <a class="btn btn--light js-sec-link" href="catalog.html?new=1" data-t="hero.button"></a>
+      <h1 class="display hero__title" id="cover-title">Ожидание праздника</h1>
+      <p class="hero__sub" id="cover-text">Подарки домов моды в наличии в Москве. Упакуем и привезём в день заказа.</p>
+      <a class="btn btn--light" href="#gifts" id="cover-btn">Выбрать подарок</a>
     </div>
   </section>
 
-  <!-- 2. Бегущая строка с брендами (названия берутся из config.js) -->
+  <!-- 2. Бегущая строка с брендами -->
   <div class="marquee" aria-label="Бренды"><div class="marquee__track" id="marquee"></div></div>
 
-  <!-- 3. Новые поступления -->
-  <section class="section">
+  <!-- 3. Гид подарков: вещи подбираются из каталога сами, по разделу и цене -->
+  <section class="section gifts" id="gifts">
     <div class="wrap">
-      <div class="shead">
-        <h2 class="display h-l" data-t="newArrivals.title"></h2>
-        <a class="link js-sec-link" href="catalog.html?new=1" data-t="newArrivals.link"></a>
+      <div class="gifts__head">
+        <h2 class="display h-l" id="gifts-title">Идеи к Новому году</h2>
+        <p class="lead" id="gifts-text"></p>
       </div>
-      <div class="grid" id="new-grid"></div>
-    </div>
-  </section>
-
-  <!-- 4. Коллаж: одно большое фото + два поменьше со смещением, заголовок заходит на фото -->
-  <section class="section section--flush">
-    <div class="wrap">
-      <div class="collage">
-        <h2 class="display collage__title" data-t="collage.title" data-rv></h2>
-        <a class="collage__big ph-reveal" href="catalog.html?section=women&category=bags" data-rv>
-          <picture>
-            <source media="(max-width: 900px)" srcset="assets/demo/hero/editorial-evening-mobile.webp">
-            <img src="assets/demo/hero/editorial-evening-1600.webp" alt="" loading="lazy" decoding="async">
-          </picture>
-        </a>
-        <a class="collage__s1" href="product.html?id=celine-triomphe" data-rv><img src="assets/demo/products/celine-triomphe-2-900.webp" alt="" loading="lazy" decoding="async"></a>
-        <a class="collage__s2" href="product.html?id=saint-laurent-icare" data-rv><img src="assets/demo/products/saint-laurent-icare-2-900.webp" alt="" loading="lazy" decoding="async"></a>
-        <div class="collage__txt" data-rv>
-          <p class="lead" data-t="collage.text"></p>
-          <a class="link" href="catalog.html?section=women&category=bags" data-t="collage.link"></a>
+      <div class="gifts__ctrl">
+        <div class="gifts__who" role="group" aria-label="Кому подарок">
+          <button class="chip on" data-who="women" aria-pressed="true">Для неё</button>
+          <button class="chip" data-who="men" aria-pressed="false">Для него</button>
+        </div>
+        <div class="gifts__budget" role="group" aria-label="Бюджет">
+          <button class="chip" data-budget="1" aria-pressed="false">До 100 000 ₽</button>
+          <button class="chip on" data-budget="2" aria-pressed="true">До 300 000 ₽</button>
+          <button class="chip" data-budget="3" aria-pressed="false">Без ограничений</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. Образ недели: фото образа + вещи из него -->
-  <section class="section look" id="look">
-    <div class="wrap look__in">
-      <div class="look__ph look__collage" id="look-collage" data-rv></div>
-      <div class="look__body">
-        <h2 class="display h-l" data-t="look.title"></h2>
-        <p class="lead" id="look-text"></p>
-        <ul class="look__list" id="look-list"></ul>
-        <div class="look__foot"><span class="caps" data-t="look.total"></span><span class="look__sum" id="look-sum"></span></div>
-        <button class="btn btn--dark" id="look-all" data-t="look.orderAll"></button>
+      <div class="grid" id="gifts-grid" aria-live="polite"></div>
+      <div class="gifts__foot">
+        <a class="link" id="gifts-all" href="catalog.html?section=women">Весь раздел</a>
+        <a class="link" href="home.html#concierge">Подобрать подарок с консультантом</a>
       </div>
     </div>
   </section>
 
-  <!-- 6. Мужское: тёмная секция, фото во всю ширину с параллаксом -->
-  <section class="men dark">
-    <a class="men__ph" href="catalog.html?section=men" data-parallax>
-      <picture>
-        <source media="(max-width: 900px)" srcset="assets/demo/hero/editorial-men-mobile.webp">
-        <img src="assets/demo/hero/editorial-men-1600.webp" alt="" loading="lazy" decoding="async">
-      </picture>
+  <!-- 4. Вход в разделы -->
+  <section class="gates" aria-label="Разделы">
+    <a class="gate" href="home.html?section=women">
+      <img src="assets/demo/hero/hero-snow-1400.webp" alt="" loading="lazy" decoding="async" style="object-position:66% 30%">
+      <span class="gate__body"><span class="display gate__t" id="gate-women">Женское</span><span class="link">Перейти в раздел</span></span>
     </a>
-    <div class="wrap men__body">
-      <h2 class="display men__title" data-t="men.title"></h2>
-      <div class="men__row">
-        <p class="lead" data-t="men.text"></p>
-        <a class="link" href="catalog.html?section=men" data-t="men.link"></a>
-      </div>
-      <div class="grid" id="men-grid"></div>
-    </div>
-  </section>
-
-  <!-- 7. Бренды -->
-  <section class="section" id="brands">
-    <div class="wrap">
-      <div class="shead">
-        <h2 class="display h-l" data-t="brands.title"></h2>
-        <a class="link" href="#concierge" data-t="brands.link"></a>
-      </div>
-      <!-- Логотипы брендов подключаются в config.js (поле logo). Пока логотипа нет — показывается название. -->
-      <div class="brands" id="brands-grid"></div>
-    </div>
-  </section>
-
-  <!-- 8. Под заказ: тёмная секция -->
-  <section class="section concierge dark" id="concierge">
-    <div class="wrap">
-      <div>
-        <h2 class="display h-l" data-t="concierge.title"></h2>
-        <p class="lead" data-t="concierge.text"></p>
-        <ol>
-          <li data-t="concierge.steps.0"></li>
-          <li data-t="concierge.steps.1"></li>
-          <li data-t="concierge.steps.2"></li>
-        </ol>
-      </div>
-      <form class="js-lead" novalidate>
-        <input type="hidden" name="context" value="Запрос под заказ">
-        <label class="field"><span data-t="concierge.fieldWhat"></span><input name="comment" data-t-ph="concierge.fieldWhatHint" required></label>
-        <label class="field"><span data-t="form.name"></span><input name="name" autocomplete="name" required></label>
-        <label class="field"><span data-t="form.phone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
-        <span class="field" style="margin-bottom:12px"><span data-t="form.method"></span></span>
-        <div class="choice">
-          <label><input type="radio" name="method" value="Telegram" checked><span data-t="form.methods.0"></span></label>
-          <label><input type="radio" name="method" value="WhatsApp"><span data-t="form.methods.1"></span></label>
-          <label><input type="radio" name="method" value="Звонок"><span data-t="form.methods.2"></span></label>
-        </div>
-        <button class="btn btn--white" type="submit" data-t="concierge.button"></button>
-        <div class="form-done"><h3 class="display h-m" style="margin:0 0 16px" data-t="concierge.doneTitle"></h3><p class="lead" data-t="concierge.doneText"></p></div>
-      </form>
-    </div>
-  </section>
-
-  <!-- 9. Контакты -->
-  <section class="section" id="contacts">
-    <div class="wrap">
-      <div class="shead"><h2 class="display h-l" data-t="contacts.title"></h2></div>
-      <div class="contacts" id="contacts-grid"></div>
-    </div>
+    <a class="gate" href="home.html?section=men">
+      <img src="assets/demo/hero/editorial-men-1600.webp" alt="" loading="lazy" decoding="async" style="object-position:40% 20%">
+      <span class="gate__body"><span class="display gate__t" id="gate-men">Мужское</span><span class="link">Перейти в раздел</span></span>
+    </a>
   </section>
 </main>
 
-<script src="assets/js/common.js?v=202612101420"></script>
-<script src="assets/js/home.js?v=202612101420"></script>
+<script src="assets/js/common.js?v=202612122045"></script>
+<script src="assets/js/start.js?v=202612122045"></script>
 </body>
 </html>

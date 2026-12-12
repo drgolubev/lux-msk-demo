@@ -34,7 +34,7 @@
     // Гид подарков можно выключить в админке после праздников
     if (G.show === false) {
       L.$('#gifts').hidden = true;
-      L.$('#cover-btn').href = 'index.html';
+      L.$('#cover-btn').href = 'home.html';
       return;
     }
     if (G.title) L.$('#gifts-title').textContent = G.title;
