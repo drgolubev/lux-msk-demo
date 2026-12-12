@@ -464,3 +464,38 @@ form.sent .form-done{display:block;animation:heroTxt 1s var(--ease) both}
 @media (max-width:600px){
 
 }
+
+/* ============ Обложка сайта (start.html): новогодняя обложка, гид подарков, вход в разделы ============ */
+.cover picture,.cover img{object-position:50% 30%}
+.gifts__head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,64px)}
+.gifts__head .lead{color:var(--stone)}
+.gifts__ctrl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(32px,3.4vw,56px)}
+.gifts__who,.gifts__budget{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:42px;padding:0 20px;border:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--stone);transition:background .3s var(--ease),color .3s,border-color .3s}
+.chip:hover{border-color:var(--graphite);color:var(--graphite)}
+.chip.on{background:var(--graphite);border-color:var(--graphite);color:var(--white)}
+.gifts__who .chip{font-family:var(--serif);font-size:22px;letter-spacing:0;text-transform:none;font-weight:400;height:46px;padding:0 22px}
+.gifts__empty{grid-column:1/-1;padding:40px 0;color:var(--stone)}
+.gifts__foot{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:clamp(36px,4vw,64px)}
+.gates{display:flex;height:88vh;height:88svh;min-height:520px;background:var(--graphite)}
+.gate{position:relative;flex:1 1 0;overflow:hidden;color:var(--white);transition:flex-grow .9s var(--ease)}
+.gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.gate::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,0) 45%,rgba(20,18,16,.62) 100%)}
+.gate+.gate{border-left:1px solid rgba(255,255,255,.35)}
+.gate__body{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(36px,6vh,72px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.gate__t{font-size:clamp(54px,7.4vw,128px);line-height:.9;letter-spacing:-.02em}
+@media (hover:hover) and (min-width:901px){
+  .gates:hover .gate{flex-grow:.75}
+  .gates .gate:hover{flex-grow:1.25}
+  .gate:hover img{transform:scale(1.03)}
+}
+@media (prefers-reduced-motion:reduce){.gate,.gate img{transition:none}}
+@media (max-width:900px){
+  .gifts__head{grid-template-columns:1fr}
+  .gifts__ctrl{flex-direction:column}
+  .gifts__who .chip{font-size:19px;padding:0 18px}
+  .chip{padding:0 14px}
+  .gates{flex-direction:column;height:auto;min-height:0}
+  .gate{flex:none;height:62svh;min-height:380px}
+  .gate+.gate{border-left:0;border-top:1px solid rgba(255,255,255,.35)}
+}

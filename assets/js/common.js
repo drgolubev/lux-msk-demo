@@ -86,8 +86,9 @@
     var nav = '<a href="catalog.html?section=' + sec + '&new=1"' + (param('new') ? ' class="on"' : '') + '>' + N.newIn + '</a>' +
       S.categories.map(function (c) { return '<a href="catalog.html?section=' + sec + '&category=' + c.id + '"' + (page === 'catalog' && cat === c.id ? ' class="on"' : '') + '>' + c.title + '</a>'; }).join('') +
       '<a href="index.html#brands">' + N.brands + '</a><a class="accent" href="index.html#concierge">' + N.toOrder + '</a>';
-    var tabs = '<a class="tab' + (sec === 'women' ? ' on' : '') + '" data-section="women" href="#">' + N.women + '</a>' +
-      '<a class="tab' + (sec === 'men' ? ' on' : '') + '" data-section="men" href="#">' + N.men + '</a>';
+    var noTab = page === 'start'; // на обложке раздел ещё не выбран
+    var tabs = '<a class="tab' + (sec === 'women' && !noTab ? ' on' : '') + '" data-section="women" href="#">' + N.women + '</a>' +
+      '<a class="tab' + (sec === 'men' && !noTab ? ' on' : '') + '" data-section="men" href="#">' + N.men + '</a>';
 
     var top = document.createElement('div');
     top.innerHTML =
@@ -233,6 +234,7 @@
         e.preventDefault(); setSection(tab.dataset.section);
         var u = new URL(location.href);
         if (document.body.dataset.page === 'product') u = new URL('catalog.html', location.href);
+        if (document.body.dataset.page === 'start') u = new URL(S.homePage || 'index.html', location.href);
         u.searchParams.set('section', tab.dataset.section);
         location.href = u.toString().replace(/#$/, '');
         return;
@@ -253,7 +255,7 @@
 
   // Шапка на главной: прозрачная поверх первого экрана, при прокрутке — белая
   function overHeader() {
-    if (document.body.dataset.page !== 'home') return;
+    var pg = document.body.dataset.page; if (pg !== 'home' && pg !== 'start') return;
     document.body.classList.add('over');
     var h = $('.header');
     var upd = function () { h.classList.toggle('solid', window.scrollY > 24 || document.body.classList.contains('locked')); };

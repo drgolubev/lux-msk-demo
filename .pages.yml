@@ -117,3 +117,31 @@ content:
         fields:
           - { name: text, label: 'Текст (1–2 предложения)', type: text }
           - { name: items, label: 'Вещи — коды товаров (3–4 шт.)', type: string, list: true }
+
+  - name: cover
+    label: Обложка сайта
+    type: file
+    path: cover.json
+    fields:
+      - name: cover
+        label: Первый экран
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string, description: 'Коротко: 2–3 слова. Например «Ожидание праздника», «Весна 2027».' }
+          - { name: text, label: Текст под заголовком, type: text }
+          - { name: button, label: Надпись на кнопке, type: string }
+          - { name: image, label: Фото для компьютера (горизонтальное), type: image, options: { media: photos } }
+          - { name: imageMobile, label: Фото для телефона (вертикальное), type: image, options: { media: photos } }
+      - name: gifts
+        label: Гид подарков
+        type: object
+        fields:
+          - { name: show, label: Показывать гид подарков, type: boolean, description: 'После праздников выключите — кнопка на обложке будет вести в магазин.' }
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст, type: text }
+      - name: gates
+        label: Подписи разделов внизу
+        type: object
+        fields:
+          - { name: women, label: Женский раздел, type: string }
+          - { name: men, label: Мужской раздел, type: string }

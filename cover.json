@@ -1,0 +1,18 @@
+{
+  "cover": {
+    "title": "Ожидание праздника",
+    "text": "Подарки домов моды в наличии в Москве. Упакуем и привезём в день заказа.",
+    "button": "Выбрать подарок",
+    "image": "assets/demo/hero/editorial-evening-1600.webp",
+    "imageMobile": "assets/demo/hero/editorial-evening-mobile.webp"
+  },
+  "gifts": {
+    "show": true,
+    "title": "Идеи к Новому году",
+    "text": "Подборка собирается сама из каталога: выберите, кому подарок и какой бюджет."
+  },
+  "gates": {
+    "women": "Женское",
+    "men": "Мужское"
+  }
+}
