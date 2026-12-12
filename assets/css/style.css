@@ -467,6 +467,7 @@ form.sent .form-done{display:block;animation:heroTxt 1s var(--ease) both}
 
 /* ============ Обложка сайта (start.html): новогодняя обложка, гид подарков, вход в разделы ============ */
 .cover picture,.cover img{object-position:50% 30%}
+.cover::after{background:linear-gradient(180deg,rgba(20,18,16,.55) 0%,rgba(20,18,16,.12) 30%,rgba(20,18,16,.08) 45%,rgba(20,18,16,.45) 68%,rgba(20,18,16,.78) 100%),linear-gradient(90deg,rgba(20,18,16,.35) 0%,rgba(20,18,16,0) 60%)}
 .gifts__head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,64px)}
 .gifts__head .lead{color:var(--stone)}
 .gifts__ctrl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:clamp(32px,3.4vw,56px)}
