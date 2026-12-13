@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-11 10:47",
+  "updatedAt": "2026-12-13 10:47",
   "women": {
-    "text": "Образ собран из белой кашемировой водолазки и джинсов с высокой посадкой, дополненных ботильонами на шпильке и чёрной сумкой Triomphe. Сдержанная палитра и мягкие фактуры делают его уместным для прохладного сезона.",
+    "text": "Образ собран вокруг шёлковой рубашки с зелёным принтом, которую дополняют синие джинсы с высокой посадкой. Коричневые замшевые сапоги и сумка Brown Small из мягкой кожи держат общую палитру в тёплых тонах.",
     "items": [
-      "loro-piana-cashmere-turtleneck",
+      "brunello-cucinelli-silk-shirt",
       "brunello-cucinelli-jeans",
-      "gianvito-rossi-ankle-boots",
-      "celine-triomphe"
+      "gianvito-rossi-suede-boots",
+      "bottega-veneta-brown-small"
     ]
   },
   "men": {
-    "text": "Лаконичный образ для мягкой погоды: серое поло из шёлка и хлопка и белые брюки Tailor Fit из хлопка. Коричневые челси из замши и чёрная сумка кросс-боди из Re-Nylon добавляют собранности.",
+    "text": "Образ построен на коричневом джемпере Zegna из кашемира и шёлка с белыми брюками Brunello Cucinelli. Бежевые лоферы Loro Piana из замши и бордовые перчатки из бэби-кашемира завершают комплект.",
     "items": [
-      "brunello-cucinelli-silk-polo",
+      "zegna-cashmere-jumper",
       "brunello-cucinelli-trousers",
-      "santoni-chelsea",
-      "prada-re-nylon-crossbody"
+      "loro-piana-open-walk",
+      "loro-piana-cashmere-gloves"
     ]
   }
 }
