@@ -123,3 +123,22 @@ window.CONTENT = {
     tgText: 'Здравствуйте. Интересует'
   }
 };
+
+/* Тексты из texts.json — их можно менять в админке (раздел «Тексты сайта»). Не трогать. */
+(function () {
+  function merge(dst, src) {
+    for (var k in src) {
+      var v = src[k];
+      if (v == null || v === '') continue;
+      if (Array.isArray(v)) { v = v.filter(function (x) { return x != null && String(x).trim() !== ''; }); if (v.length) dst[k] = v; }
+      else if (typeof v === 'object') { if (typeof dst[k] !== 'object' || dst[k] == null) dst[k] = {}; merge(dst[k], v); }
+      else dst[k] = String(v);
+    }
+  }
+  try {
+    var x = new XMLHttpRequest();
+    x.open('GET', 'texts.json?t=' + Date.now(), false);
+    x.send();
+    if (x.status === 200) merge(window.CONTENT, JSON.parse(x.responseText));
+  } catch (e) {}
+})();

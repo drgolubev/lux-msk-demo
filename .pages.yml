@@ -145,3 +145,83 @@ content:
         fields:
           - { name: women, label: Женский раздел, type: string }
           - { name: men, label: Мужской раздел, type: string }
+
+  - name: texts
+    label: Тексты сайта
+    type: file
+    path: texts.json
+    fields:
+      - name: hero
+        label: Страница раздела — первый экран
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст, type: text }
+          - { name: button, label: Кнопка, type: string }
+      - name: newArrivals
+        label: Блок «Новые поступления»
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: link, label: Ссылка, type: string }
+      - name: collage
+        label: Блок с большим фото (вечерние сумки)
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст, type: text }
+          - { name: link, label: Ссылка, type: string }
+      - name: look
+        label: Образ недели — подписи
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: orderAll, label: Кнопка «заказать всё», type: string }
+      - name: men
+        label: Блок «Мужской гардероб»
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст, type: text }
+          - { name: link, label: Ссылка, type: string }
+      - name: brands
+        label: Блок «Бренды»
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: link, label: Ссылка, type: string }
+      - name: concierge
+        label: Блок «Под заказ»
+        type: object
+        fields:
+          - { name: title, label: Заголовок, type: string }
+          - { name: text, label: Текст, type: text }
+          - { name: steps, label: Шаги (3 шт.), type: string, list: true }
+          - { name: fieldWhatHint, label: Подсказка в поле «Что ищете», type: string }
+          - { name: button, label: Кнопка, type: string }
+          - { name: doneTitle, label: После отправки — заголовок, type: string }
+          - { name: doneText, label: После отправки — текст, type: text }
+      - name: product
+        label: Карточка товара
+        type: object
+        fields:
+          - { name: stock, label: Строка о наличии, type: string }
+          - { name: delivery, label: Доставка и оплата (каждый пункт отдельно), type: text, list: true }
+          - { name: pack, label: Комплект (каждый пункт отдельно), type: text, list: true }
+      - name: form
+        label: Форма заказа
+        type: object
+        fields:
+          - { name: orderNote, label: Подпись под кнопкой, type: text }
+          - { name: doneTitle, label: После отправки — заголовок, type: string }
+          - { name: doneText, label: После отправки — текст, type: text }
+      - name: catalog
+        label: Каталог
+        type: object
+        fields:
+          - { name: emptyText, label: Текст, когда ничего не найдено, type: text }
+      - name: footer
+        label: Подвал сайта
+        type: object
+        fields:
+          - { name: note, label: Текст под логотипом, type: text }
