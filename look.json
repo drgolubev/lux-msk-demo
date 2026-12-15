@@ -1,21 +1,20 @@
 {
-  "updatedAt": "2026-12-13 10:47",
+  "updatedAt": "2026-12-15 10:47",
   "women": {
-    "text": "Образ собран вокруг шёлковой рубашки с зелёным принтом, которую дополняют синие джинсы с высокой посадкой. Коричневые замшевые сапоги и сумка Brown Small из мягкой кожи держат общую палитру в тёплых тонах.",
+    "text": "Образ собран вокруг белой кашемировой водолазки и джинсов с высокой посадкой в спокойной синей гамме. Черные ботильоны и сумка Birkin глубокого синего оттенка из кожи крокодила завершают сдержанный зимний силуэт.",
     "items": [
-      "brunello-cucinelli-silk-shirt",
+      "loro-piana-cashmere-turtleneck",
       "brunello-cucinelli-jeans",
-      "gianvito-rossi-suede-boots",
-      "bottega-veneta-brown-small"
+      "gianvito-rossi-ankle-boots",
+      "herme-birkin-202612100205-1f33"
     ]
   },
   "men": {
-    "text": "Образ построен на коричневом джемпере Zegna из кашемира и шёлка с белыми брюками Brunello Cucinelli. Бежевые лоферы Loro Piana из замши и бордовые перчатки из бэби-кашемира завершают комплект.",
+    "text": "Образ собран из джинсовой рубашки Tom Ford и белых хлопковых брюк Brunello Cucinelli. Коричневые замшевые челси Santoni и чёрная сумка кросс-боди Prada завершают сдержанную городскую композицию.",
     "items": [
-      "zegna-cashmere-jumper",
-      "brunello-cucinelli-trousers",
-      "loro-piana-open-walk",
-      "loro-piana-cashmere-gloves"
+      "tom-ford-denim-shirt",
+      "santoni-chelsea",
+      "prada-re-nylon-crossbody"
     ]
   }
 }
