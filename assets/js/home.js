@@ -11,12 +11,12 @@
   // Образ недели: вещи берутся из look.json (его раз в 2 дня обновляет n8n; можно править в админке).
   // Если в look.json пусто или вещей уже нет в каталоге — показывается запасной вариант ниже.
   var LOOKS = {
-    women: ['loro-piana-cashmere-turtleneck', 'bottega-veneta-liberta', 'gianvito-rossi-ankle-boots', 'chanel-black-sunglasses'],
-    men:   ['tom-ford-denim-shirt', 'brunello-cucinelli-trousers', 'santoni-chelsea', 'prada-re-nylon-crossbody']
+    women: ['BMS-165297', 'BMS-165271', 'BMS-165277', 'BMS-165299'],
+    men:   ['BMS-165157', 'BMS-165100', 'BMS-165159', 'BMS-165218']
   };
   var lookData = fetch('look.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
   // Мужской раздел (тёмная секция)
-  var MEN = ['kiton-wool-coat', 'zegna-cashmere-jumper', 'loro-piana-silk-jacket', 'loro-piana-open-walk'];
+  var MEN = ['BMS-165158', 'BMS-165301', 'BMS-165155', 'BMS-165263'];
 
   Promise.all([L.products(), lookData]).then(function (res) {
     var all = res[0], LD = res[1] || {};
