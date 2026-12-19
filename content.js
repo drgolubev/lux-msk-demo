@@ -15,7 +15,7 @@ window.CONTENT = {
   /* Шапка и меню */
   topbar: { delivery: 'Доставка по Москве в день заказа' },
   nav: {
-    women: 'Женское', men: 'Мужское',
+    women: 'Женское', men: 'Мужское', kids: 'Детское', home: 'Для дома',
     newIn: 'Новинки', brands: 'Бренды', toOrder: 'Под заказ',
     search: 'Поиск', searchPlaceholder: 'Бренд или вещь',
     favorites: 'Избранное', menu: 'Меню', close: 'Закрыть'

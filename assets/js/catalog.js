@@ -1,6 +1,7 @@
 (function () {
   var L = window.LR, S = window.SITE, P = L.param, K = window.CONTENT.catalog, N = window.CONTENT.nav;
-  var SEC = { women: N.women, men: N.men, all: K.allSections };
+  var SEC = { all: K.allSections };
+  Object.keys(S.sections).forEach(function (s) { SEC[s] = L.secTitle(s); });
 
   var st = {
     section: SEC[P('section')] ? P('section') : ((P('q') || P('brand') || P('fav')) ? 'all' : L.section()),
@@ -77,8 +78,8 @@
     });
 
     return '<form onsubmit="return false"><div class="fgroup"><h5>' + K.search + '</h5><input class="fsearch" name="q" type="search" value="' + L.esc(st.q) + '" placeholder="' + N.searchPlaceholder + '"></div>' +
-      '<div class="fgroup"><h5>' + K.section + '</h5>' + ['women', 'men', 'all'].map(function (s) { return opt('radio', 'section', s, SEC[s], st.section === s); }).join('') + '</div>' +
-      '<div class="fgroup"><h5>' + K.category + '</h5>' + opt('radio', 'category', '', K.allCategories, !st.category) + S.categories.map(function (c) { return opt('radio', 'category', c.id, c.title, st.category === c.id); }).join('') + '</div>' +
+      '<div class="fgroup"><h5>' + K.section + '</h5>' + Object.keys(S.sections).concat('all').map(function (s) { return opt('radio', 'section', s, SEC[s], st.section === s); }).join('') + '</div>' +
+      '<div class="fgroup"><h5>' + K.category + '</h5>' + opt('radio', 'category', '', K.allCategories, !st.category) + (st.section === 'all' ? S.categories : L.secCats(st.section)).map(function (c) { return opt('radio', 'category', c.id, c.title, st.category === c.id); }).join('') + '</div>' +
       (types.length ? '<div class="fgroup"><h5>Тип</h5>' + opt('radio', 'type', '', 'Все', !st.type) + types.map(function (t) { return opt('radio', 'type', t.id, t.title, st.type === t.id, typeCount[t.id] || 0); }).join('') + '</div>' : '') +
       (names.length ? '<div class="fgroup"><h5>' + K.brand + '</h5>' + names.map(function (n) { return opt('checkbox', 'brand', n, n, st.brands.indexOf(n) > -1, brandCount[n] || 0); }).join('') + '</div>' : '') +
       (sizeSet.length ? '<div class="fgroup"><h5>' + K.size + '</h5><div class="sizes">' + sizeSet.map(function (s) { return '<label><input type="checkbox" name="size" value="' + s + '"' + (st.sizes.indexOf(s) > -1 ? ' checked' : '') + '><span>' + s + '</span></label>'; }).join('') + '</div></div>' : '') +
@@ -89,7 +90,12 @@
   function readFrom(root, changed) {
     var g = function (n) { return L.$$('[name="' + n + '"]', root); };
     if (changed.name === 'q') st.q = changed.value.trim();
-    var sec = g('section').filter(function (i) { return i.checked; })[0]; if (sec) st.section = sec.value;
+    var sec = g('section').filter(function (i) { return i.checked; })[0];
+    if (sec && sec.value !== st.section) {
+      st.section = sec.value;
+      // в новом разделе такой категории нет (например, «Посуда» в «Детском») — показать всё
+      if (st.section !== 'all' && st.category && S.sections[st.section].cats.indexOf(st.category) < 0) { st.category = ''; st.type = ''; st.sizes = []; return; }
+    }
     var cat = g('category').filter(function (i) { return i.checked; })[0];
     var catChanged = cat && cat.value !== st.category;
     if (catChanged) { st.category = cat.value; st.type = ''; }

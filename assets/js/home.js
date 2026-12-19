@@ -1,5 +1,5 @@
 (function () {
-  var L = window.LR, S = window.SITE, C = S.contacts, T = window.CONTENT, sec = L.section();
+  var L = window.LR, S = window.SITE, C = S.contacts, T = window.CONTENT, sec = L.section() === 'men' ? 'men' : 'women';
 
   document.title = T.meta.homeTitle;
   L.$$('.js-sec-link').forEach(function (a) { a.href = 'catalog.html?section=' + sec + '&new=1'; });

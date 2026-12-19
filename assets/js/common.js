@@ -33,7 +33,10 @@
 
   /* section (Женское / Мужское) remembered between pages */
   // только «women» / «men»: значение из ссылки попадает в разметку, поэтому чужое не принимаем
-  function okSec(s) { return s === 'women' || s === 'men' ? s : ''; }
+  function okSec(s) { return s && S.sections && Object.prototype.hasOwnProperty.call(S.sections, s) ? s : ''; }
+  function secTitle(s) { return (N[s] || (S.sections[s] && S.sections[s].title) || ''); }
+  function secCats(s) { var x = S.sections[s]; return x ? S.categories.filter(function (c) { return x.cats.indexOf(c.id) > -1; }).sort(function (a, b) { return x.cats.indexOf(a.id) - x.cats.indexOf(b.id); }) : S.categories; }
+  var ADULT = { women: 1, men: 1 }; // для них есть своя главная страница; детское и дом открываются каталогом
   function section() { var s = okSec(param('section')); if (s) return s; try { s = okSec(localStorage.getItem('lr_section')); } catch (e) {} return s || 'women'; }
   function setSection(s) { if (okSec(s)) try { localStorage.setItem('lr_section', s); } catch (e) {} }
 
@@ -102,16 +105,28 @@
   /* ---------- header / footer ---------- */
   function logoHTML() { return S.logo ? '<img src="' + S.logo + '" alt="' + esc(S.name) + '">' : esc(S.name); }
 
+  function navHTML(sec, page, cat) {
+    return '<a href="catalog.html?section=' + sec + '&new=1"' + (param('new') ? ' class="on"' : '') + '>' + N.newIn + '</a>' +
+      secCats(sec).map(function (c) { return '<a href="catalog.html?section=' + sec + '&category=' + c.id + '"' + (page === 'catalog' && cat === c.id ? ' class="on"' : '') + '>' + c.title + '</a>'; }).join('') +
+      '<a href="home.html#brands">' + N.brands + '</a><a class="accent" href="home.html#concierge">' + N.toOrder + '</a>';
+  }
+  // страница товара: шапка должна показывать раздел самого товара, а не последний открытый
+  function setChromeSection(sec) {
+    if (!okSec(sec)) return;
+    setSection(sec);
+    $$('.tab[data-section]').forEach(function (t) { t.classList.toggle('on', t.dataset.section === sec); });
+    var nv = navHTML(sec, document.body.dataset.page, param('category'));
+    var a = $('.nav'); if (a) a.innerHTML = nv;
+    var m = $('.mmenu__list'); if (m) m.innerHTML = nv + '<a href="catalog.html?fav=1">' + N.favorites + '</a>';
+  }
   function renderChrome() {
     var sec = section();
     var page = document.body.dataset.page;
+    if (page === 'home' && !ADULT[sec]) sec = 'women'; // главная — только женское / мужское
     var cat = param('category');
-    var nav = '<a href="catalog.html?section=' + sec + '&new=1"' + (param('new') ? ' class="on"' : '') + '>' + N.newIn + '</a>' +
-      S.categories.map(function (c) { return '<a href="catalog.html?section=' + sec + '&category=' + c.id + '"' + (page === 'catalog' && cat === c.id ? ' class="on"' : '') + '>' + c.title + '</a>'; }).join('') +
-      '<a href="home.html#brands">' + N.brands + '</a><a class="accent" href="home.html#concierge">' + N.toOrder + '</a>';
+    var nav = navHTML(sec, page, cat);
     var noTab = page === 'start'; // на обложке раздел ещё не выбран
-    var tabs = '<a class="tab' + (sec === 'women' && !noTab ? ' on' : '') + '" data-section="women" href="#">' + N.women + '</a>' +
-      '<a class="tab' + (sec === 'men' && !noTab ? ' on' : '') + '" data-section="men" href="#">' + N.men + '</a>';
+    var tabs = Object.keys(S.sections).map(function (s) { return '<a class="tab' + (sec === s && !noTab ? ' on' : '') + '" data-section="' + s + '" href="#">' + esc(secTitle(s)) + '</a>'; }).join('');
 
     var top = document.createElement('div');
     top.innerHTML =
@@ -263,9 +278,11 @@
       if (tab) {
         e.preventDefault(); setSection(tab.dataset.section);
         var u = new URL(location.href);
-        if (document.body.dataset.page === 'product') u = new URL('catalog.html', location.href);
-        if (document.body.dataset.page === 'start') u = new URL(S.homePage || 'home.html', location.href);
-        u.searchParams.set('section', tab.dataset.section);
+        var pg = document.body.dataset.page, ts = tab.dataset.section;
+        if (pg === 'product' || (!ADULT[ts] && pg !== 'catalog')) u = new URL('catalog.html', location.href);
+        else if (pg === 'start') u = new URL(S.homePage || 'home.html', location.href);
+        if (pg === 'catalog') { u.searchParams.delete('category'); u.searchParams.delete('type'); u.searchParams.delete('size'); }
+        u.searchParams.set('section', ts);
         location.href = u.toString().replace(/#$/, '');
         return;
       }
@@ -330,6 +347,6 @@
   bindLeadForms(document);
 
   window.LR = { $: $, $$: $$, price: price, esc: esc, param: param, products: products, card: card, img: img, srcset: srcset,
-    isFav: isFav, favs: favs, toggleFav: toggleFav, section: section, catTitle: catTitle, tgLink: tgLink, openOrder: openOrder,
+    isFav: isFav, favs: favs, toggleFav: toggleFav, section: section, secTitle: secTitle, secCats: secCats, setChromeSection: setChromeSection, catTitle: catTitle, tgLink: tgLink, openOrder: openOrder,
     bindLeadForms: bindLeadForms, reveal: reveal, t: t, fillTexts: fillTexts, brandMark: brandMark, brandSlug: brandSlug, open: open, closeAll: closeAll, ICON: ICON };
 })();

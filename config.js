@@ -54,14 +54,24 @@ window.SITE = {
     { id: 'bags',        title: 'Сумки' },
     { id: 'shoes',       title: 'Обувь' },
     { id: 'clothing',    title: 'Одежда' },
-    { id: 'accessories', title: 'Аксессуары' }
+    { id: 'accessories', title: 'Аксессуары' },
+    { id: 'tableware',   title: 'Посуда' }
   ],
+
+  // Разделы (вкладки вверху) и какие категории в каждом, в порядке меню
+  sections: {
+    women: { title: 'Женское',  cats: ['bags', 'shoes', 'clothing', 'accessories'] },
+    men:   { title: 'Мужское',  cats: ['bags', 'shoes', 'clothing', 'accessories'] },
+    kids:  { title: 'Детское',  cats: ['shoes', 'clothing', 'bags', 'accessories'] },
+    home:  { title: 'Для дома', cats: ['tableware'] }
+  },
 
   // Типы вещей внутри категорий (фильтр «Тип» и группы в каталоге), порядок = порядок групп
   types: {
     clothing: [{ id: 'outer', title: 'Верхняя одежда' }, { id: 'sport', title: 'Спортивные костюмы' }, { id: 'suits', title: 'Костюмы' }, { id: 'jackets', title: 'Пиджаки и жакеты' }, { id: 'knit', title: 'Свитеры и кардиганы' }, { id: 'tees', title: 'Футболки и поло' }, { id: 'shirts', title: 'Рубашки и блузы' }, { id: 'dresses', title: 'Платья, юбки, комбинезоны' }, { id: 'bottoms', title: 'Брюки, джинсы, шорты' }],
     shoes: [{ id: 'sneakers', title: 'Кроссовки и кеды' }, { id: 'boots', title: 'Ботинки и сапоги' }, { id: 'loafers', title: 'Туфли и лоферы' }, { id: 'sandals', title: 'Сандалии, мюли, шлёпанцы' }],
     bags: [{ id: 'backpacks', title: 'Рюкзаки' }, { id: 'travel', title: 'Дорожные сумки и чемоданы' }, { id: 'clutch', title: 'Клатчи и мини-сумки' }, { id: 'bags', title: 'Сумки' }],
+    tableware: [{ id: 'plates', title: 'Тарелки и блюда' }, { id: 'cups', title: 'Чашки и кружки' }, { id: 'glass', title: 'Бокалы и стаканы' }, { id: 'sets', title: 'Сервизы и наборы' }, { id: 'decor', title: 'Вазы и декор' }, { id: 'other', title: 'Другая посуда' }],
     accessories: [{ id: 'jewelry', title: 'Украшения' }, { id: 'scarves', title: 'Платки и шарфы' }, { id: 'glasses', title: 'Очки' }, { id: 'watches', title: 'Часы' }, { id: 'belts', title: 'Ремни' }, { id: 'wallets', title: 'Кошельки и кардхолдеры' }, { id: 'hats', title: 'Головные уборы' }, { id: 'other', title: 'Другие аксессуары' }]
   },
 

@@ -1,6 +1,5 @@
 (function () {
   var L = window.LR, S = window.SITE, C = S.contacts, K = window.CONTENT.product, N = window.CONTENT.nav;
-  var SEC = { women: N.women, men: N.men };
   var id = L.param('id');
 
   L.products().then(function (all) {
@@ -9,7 +8,20 @@
     var one = p.sizes.length === 1;
     var size = one ? p.sizes[0] : '';
     document.title = p.brand + ' — ' + p.name + ' — ' + S.name;
-    localStorage.setItem('lr_section', p.section);
+    // разметка товара для поисковиков (schema.org Product): название, бренд, фото, цена, наличие
+    try {
+      var abs = function (u) { return new URL(u, location.href).href; };
+      var ld = document.createElement('script'); ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Product',
+        name: p.brand + ' — ' + p.name, sku: p.id, brand: { '@type': 'Brand', name: p.brand },
+        image: p.images.slice(0, 4).map(function (b) { return abs(L.img(b, 1200)); }),
+        description: (p.description || []).join(' ').slice(0, 500),
+        offers: { '@type': 'Offer', url: location.href, priceCurrency: 'RUB', price: p.price, availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition' }
+      }).replace(/</g, '\\u003c');
+      document.head.appendChild(ld);
+    } catch (e) {}
+    L.setChromeSection(p.section);
 
     var gallery = p.images.map(function (b, i) {
       return '<div class="card__ph" data-i="' + i + '"><img class="main" src="' + L.img(b, 900) + '" srcset="' + L.srcset(b) + '" sizes="(max-width: 900px) 100vw, 30vw" alt="' + L.esc(p.brand + ' — ' + p.name + ', фото ' + (i + 1)) + '"' + (i > 1 ? ' loading="lazy"' : ' fetchpriority="high"') + ' decoding="async"></div>';
@@ -26,7 +38,7 @@
     L.$('#pdp').innerHTML =
       '<div class="gallery-wrap"><div class="gallery" id="gallery">' + gallery + '</div><span class="gallery-count" id="gcount">1 / ' + p.images.length + '</span></div>' +
       '<div class="pinfo">' +
-        '<p class="crumbs"><a href="catalog.html?section=' + p.section + '">' + SEC[p.section] + '</a> &nbsp;/&nbsp; <a href="' + catUrl + '">' + L.catTitle(p.category) + '</a></p>' +
+        '<p class="crumbs"><a href="catalog.html?section=' + p.section + '">' + L.secTitle(p.section) + '</a> &nbsp;/&nbsp; <a href="' + catUrl + '">' + L.catTitle(p.category) + '</a></p>' +
         '<a class="pinfo__brand" href="catalog.html?brand=' + encodeURIComponent(p.brand) + '">' + L.brandMark(p.brand) + '</a>' +
         '<h1 class="display h-m">' + L.esc(p.name) + '</h1>' +
         '<p class="pinfo__price">' + L.price(p.price) + '</p>' +
