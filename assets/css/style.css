@@ -304,7 +304,7 @@ form.sent .form-done{display:block;animation:heroTxt 1s var(--ease) both}
 .toolbar .count{color:var(--stone);font-size:14px;letter-spacing:0;text-transform:none;font-weight:400}
 .cat-layout{display:grid;grid-template-columns:220px 1fr;gap:clamp(32px,4vw,64px);align-items:start}
 .cat-layout .grid{grid-template-columns:repeat(3,1fr)}
-.filters{position:sticky;top:calc(var(--header-h) + 80px)}
+.filters{position:sticky;top:calc(var(--header-h) + 80px);max-height:calc(100vh - var(--header-h) - 100px);overflow-y:auto;overscroll-behavior:contain;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .fgroup{border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:22px}
 .fgroup h5{margin:0 0 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .fgroup small{color:var(--stone)!important;font-size:13px}
@@ -441,7 +441,7 @@ form.sent .form-done{display:block;animation:heroTxt 1s var(--ease) both}
   .cat-layout{grid-template-columns:1fr}
   .toolbar #c-count{display:none}
   .filters{display:none}
-  .drawer .filters{display:block;position:static}
+  .drawer .filters{display:block;position:static;max-height:none;overflow:visible;padding-right:0}
   .drawer__head,.drawer__body{padding-left:24px;padding-right:24px}
   .pdp{grid-template-columns:1fr;gap:28px;padding-top:0}
   .gallery-wrap{margin:0 calc(-1 * var(--pad));position:relative}

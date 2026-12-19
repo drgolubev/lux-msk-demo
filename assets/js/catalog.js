@@ -5,6 +5,7 @@
   var st = {
     section: P('section') || ((P('q') || P('brand') || P('fav')) ? 'all' : L.section()),
     category: P('category') || '',
+    type: P('type') || '',
     brands: P('brand') ? P('brand').split(',') : [],
     sizes: P('size') ? P('size').split(',') : [],
     q: P('q') || '',
@@ -18,6 +19,7 @@
     var u = new URLSearchParams();
     if (st.section) u.set('section', st.section);
     if (st.category) u.set('category', st.category);
+    if (st.type) u.set('type', st.type);
     if (st.brands.length) u.set('brand', st.brands.join(','));
     if (st.sizes.length) u.set('size', st.sizes.join(','));
     if (st.q) u.set('q', st.q);
@@ -33,6 +35,7 @@
     if (st.fav && !L.isFav(p.id)) return false;
     if (!skip.section && st.section !== 'all' && p.section !== st.section) return false;
     if (!skip.category && st.category && p.category !== st.category) return false;
+    if (!skip.type && st.type && p.type !== st.type) return false;
     if (!skip.brands && st.brands.length && st.brands.indexOf(p.brand) < 0) return false;
     if (!skip.sizes && st.sizes.length && !p.sizes.some(function (s) { return st.sizes.indexOf(s) > -1; })) return false;
     if (st.isNew && !p.isNew) return false;
@@ -56,6 +59,11 @@
     all.forEach(function (p) { if (names.indexOf(p.brand) < 0) names.push(p.brand); });
     names = names.filter(function (n) { return brandCount[n] || st.brands.indexOf(n) > -1; });
 
+    var types = (S.types && st.category && S.types[st.category]) || [];
+    var typeCount = {};
+    all.filter(function (p) { return match(p, { type: 1 }); }).forEach(function (p) { typeCount[p.type] = (typeCount[p.type] || 0) + 1; });
+    types = types.filter(function (t) { return typeCount[t.id] || st.type === t.id; });
+
     var sizeSet = [];
     all.filter(function (p) { return match(p, { sizes: 1 }); }).forEach(function (p) {
       p.sizes.forEach(function (s) { if (s !== 'Один размер' && sizeSet.indexOf(s) < 0) sizeSet.push(s); });
@@ -70,6 +78,7 @@
     return '<form onsubmit="return false"><div class="fgroup"><h5>' + K.search + '</h5><input class="fsearch" name="q" type="search" value="' + L.esc(st.q) + '" placeholder="' + N.searchPlaceholder + '"></div>' +
       '<div class="fgroup"><h5>' + K.section + '</h5>' + ['women', 'men', 'all'].map(function (s) { return opt('radio', 'section', s, SEC[s], st.section === s); }).join('') + '</div>' +
       '<div class="fgroup"><h5>' + K.category + '</h5>' + opt('radio', 'category', '', K.allCategories, !st.category) + S.categories.map(function (c) { return opt('radio', 'category', c.id, c.title, st.category === c.id); }).join('') + '</div>' +
+      (types.length ? '<div class="fgroup"><h5>Тип</h5>' + opt('radio', 'type', '', 'Все', !st.type) + types.map(function (t) { return opt('radio', 'type', t.id, t.title, st.type === t.id, typeCount[t.id] || 0); }).join('') + '</div>' : '') +
       (names.length ? '<div class="fgroup"><h5>' + K.brand + '</h5>' + names.map(function (n) { return opt('checkbox', 'brand', n, n, st.brands.indexOf(n) > -1, brandCount[n] || 0); }).join('') + '</div>' : '') +
       (sizeSet.length ? '<div class="fgroup"><h5>' + K.size + '</h5><div class="sizes">' + sizeSet.map(function (s) { return '<label><input type="checkbox" name="size" value="' + s + '"' + (st.sizes.indexOf(s) > -1 ? ' checked' : '') + '><span>' + s + '</span></label>'; }).join('') + '</div></div>' : '') +
       '<div class="fgroup">' + opt('checkbox', 'new', '1', K.onlyNew, st.isNew) + '</div>' +
@@ -80,16 +89,30 @@
     var g = function (n) { return L.$$('[name="' + n + '"]', root); };
     if (changed.name === 'q') st.q = changed.value.trim();
     var sec = g('section').filter(function (i) { return i.checked; })[0]; if (sec) st.section = sec.value;
-    var cat = g('category').filter(function (i) { return i.checked; })[0]; if (cat) st.category = cat.value;
+    var cat = g('category').filter(function (i) { return i.checked; })[0];
+    if (cat && cat.value !== st.category) { st.category = cat.value; st.type = ''; }
+    else { var ty = g('type').filter(function (i) { return i.checked; })[0]; if (ty) st.type = ty.value; }
     st.brands = g('brand').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
     st.sizes = g('size').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
     var nw = g('new')[0]; if (nw) st.isNew = nw.checked;
+  }
+
+  function typeTitle(cat, id) {
+    var t = ((S.types && S.types[cat]) || []).filter(function (x) { return x.id === id; })[0];
+    return t ? t.title : '';
+  }
+  // порядок групп: категория (как в меню), затем тип (как в config.js)
+  function groupKey(p) {
+    var ci = S.categories.map(function (c) { return c.id; }).indexOf(p.category);
+    var ti = ((S.types && S.types[p.category]) || []).map(function (x) { return x.id; }).indexOf(p.type);
+    return (ci < 0 ? 99 : ci) * 100 + (ti < 0 ? 99 : ti);
   }
 
   function titles() {
     var eyebrow = st.section === 'all' ? K.catalog : SEC[st.section];
     var t = K.all;
     if (st.category) t = L.catTitle(st.category);
+    if (st.type) t = typeTitle(st.category, st.type) || t;
     if (st.isNew) t = st.category ? L.catTitle(st.category) : K.newIn;
     if (st.brands.length === 1) { eyebrow = st.category ? L.catTitle(st.category) : eyebrow; t = st.brands[0]; }
     if (st.q) { eyebrow = K.search; t = '«' + st.q + '»'; }
@@ -110,16 +133,26 @@
     var list = all.filter(function (p) { return match(p); });
     if (st.sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
     else if (st.sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
-    else list.sort(function (a, b) { return (b.isNew - a.isNew); });
+    else list.sort(function (a, b) { return groupKey(a) - groupKey(b) || (b.isNew - a.isNew); });
 
     titles();
     L.$('#c-count').textContent = plural(list.length);
-    var active = st.brands.length + st.sizes.length + (st.category ? 1 : 0) + (st.q ? 1 : 0) + (st.isNew ? 1 : 0);
+    var active = st.brands.length + st.sizes.length + (st.category ? 1 : 0) + (st.type ? 1 : 0) + (st.q ? 1 : 0) + (st.isNew ? 1 : 0);
     L.$('#f-active').textContent = active ? '· ' + active : '';
 
     var sizes = '(max-width: 900px) 50vw, (max-width: 1180px) 33vw, 25vw';
     if (list.length) {
-      L.$('#grid').innerHTML = list.map(function (p) { return L.card(p, { sizes: sizes }); }).join('');
+      // в категории без выбранного типа и без сортировки — заголовки групп («Верхняя одежда», «Свитеры и кардиганы»…)
+      var heads = st.category && !st.type && !st.sort && !st.q, prev = null;
+      L.$('#grid').innerHTML = list.map(function (p) {
+        var h = '';
+        if (heads && p.type !== prev) {
+          prev = p.type;
+          var tt = typeTitle(p.category, p.type);
+          if (tt) h = '<h3 class="grid-group" style="grid-column:1/-1;margin:0;padding:0 0 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase">' + L.esc(tt) + '</h3>';
+        }
+        return h + L.card(p, { sizes: sizes });
+      }).join('');
     } else {
       var brand = st.brands.length === 1 ? st.brands[0] : '';
       L.$('#grid').innerHTML = st.fav
@@ -154,7 +187,7 @@
   });
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-reset]')) {
-      st.category = ''; st.brands = []; st.sizes = []; st.q = ''; st.isNew = false;
+      st.category = ''; st.type = ''; st.brands = []; st.sizes = []; st.q = ''; st.isNew = false;
       if (st.fav) st.fav = false;
       render();
     }
