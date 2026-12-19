@@ -158,6 +158,8 @@
     return '<form class="js-lead" novalidate>' +
       '<h2 class="display h-m" style="margin:0 0 30px">' + (o.title || F.orderTitle) + '</h2>' + mini +
       '<input type="hidden" name="context" value="' + esc(o.context || '') + '">' +
+      (o.product ? '<input type="hidden" name="product_id" value="' + esc(o.product.id) + '"><input type="hidden" name="img" value="' + esc(o.product.images[0]) + '">' : '') +
+      (o.size ? '<input type="hidden" name="size" value="' + esc(o.size) + '">' : '') +
       '<label class="field"><span>' + F.name + '</span><input name="name" autocomplete="name" required></label>' +
       '<label class="field"><span>' + F.phone + '</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>' +
       '<span class="field" style="margin-bottom:12px"><span>' + F.method + '</span></span>' +
@@ -218,7 +220,7 @@
         fetch(S.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
           .then(function (r) { return r.json(); })
           .then(function (res) { if (res && res.ok === false) fail(); else done(); })
-          .catch(done); // демо-режим: если PHP нет (локальный просмотр) — показываем «Заявка отправлена»
+          .catch(fail);
       });
     });
   }

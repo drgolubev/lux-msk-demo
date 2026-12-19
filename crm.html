@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LUX MSK — CRM заявок</title>
+<style>
+:root{--ink:#1a1816;--muted:#8a8178;--line:#e6e1d9;--ivory:#f6f3ee;--accent:#8c6a4f;--ok:#2f7a4a;--bad:#a8463c;--warn:#b7862c;--new:#3d6fa3}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+h1{font:400 30px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.02em;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.caps{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;cursor:pointer;letter-spacing:.06em;font-size:13px}
+.btn.light{background:#fff;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.tile{background:var(--ivory);padding:14px 16px}
+.tile b{display:block;font:400 26px/1.1 Georgia,serif;margin-top:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 12px;cursor:pointer;font-size:13px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.bar input,.bar select{border:1px solid var(--line);padding:8px 10px;background:#fff}
+.bar input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--ivory)}
+.st{display:inline-block;padding:3px 8px;font-size:12px;white-space:nowrap}
+.st.new{background:#e6eef7;color:var(--new)}.st.work{background:#f7efdc;color:var(--warn)}.st.callback{background:#f3e8f6;color:#7a4a8c}.st.sold{background:#e3f1e8;color:var(--ok)}.st.lost{background:#f6e4e2;color:var(--bad)}
+.small{font-size:13px;color:var(--muted)}
+.prod a{color:var(--ink)}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .3s;overflow:auto;z-index:5}
+#panel.open{transform:none}
+#panel .in{padding:24px}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);padding:9px 10px;background:#fff}
+.hist{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.hist div{font-size:13px;padding:4px 0;color:#4a443e}
+#login{max-width:360px;margin:16vh auto;text-align:center}
+#login input{width:100%;border:1px solid var(--line);padding:12px;margin:18px 0 12px;text-align:center}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.empty{padding:50px;text-align:center;color:var(--muted)}
+.x{position:absolute;top:16px;right:18px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}.hide-m{display:none}td,th{padding:9px 5px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <p class="caps">LUX MSK</p>
+  <h1>CRM заявок</h1>
+  <input id="pass" type="password" placeholder="Пароль" autocomplete="current-password">
+  <button class="btn" id="enter" style="width:100%">Войти</button>
+  <p class="err" id="lerr"></p>
+</div>
+<div class="wrap" id="app" hidden>
+  <header>
+    <div><p class="caps" style="margin:0 0 4px">LUX MSK</p><h1>Заявки</h1></div>
+    <div><span class="small" id="upd"></span> &nbsp; <button class="btn light" id="refresh">Обновить</button> <button class="btn light" id="logout">Выйти</button></div>
+  </header>
+  <div class="tiles" id="tiles"></div>
+  <div class="bar" id="chips"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Поиск: имя, телефон, товар, № заявки">
+    <select id="mgr"><option value="">Все менеджеры</option></select>
+    <select id="period"><option value="">За всё время</option><option value="7">7 дней</option><option value="30">30 дней</option><option value="month" selected>Этот месяц</option></select>
+  </div>
+  <table>
+    <thead><tr><th>№ / дата</th><th>Статус</th><th>Клиент</th><th class="hide-m">Товар</th><th class="hide-m">Менеджер</th><th class="hide-m">Сумма</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden>Заявок нет</div>
+</div>
+<div id="panel"><div class="in" id="pin"></div></div>
+<script>
+(function () {
+  var API = 'https://n8n.denzza.online/webhook/lux-crm-api';
+  var SITE = 'https://drgolubev.github.io/lux-msk-demo/';
+  var ST = { new: 'Новая', work: 'В работе', callback: 'Перезвонить', sold: 'Продано', lost: 'Отказ' };
+  var S = { orders: [], managers: [], status: 'open', cur: null };
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var money = function (v) { var n = parseInt(String(v || '').replace(/\D/g, ''), 10); return n ? n.toLocaleString('ru-RU') + ' ₽' : ''; };
+  var dt = function (iso) { if (!iso) return ''; var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' }); };
+  var pass = function () { return localStorage.getItem('lux_crm_pass') || ''; };
+  function call(body) {
+    body.pass = pass();
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  function load(first) {
+    return call({ action: 'list' }).then(function (res) {
+      if (!res || !res.ok) { localStorage.removeItem('lux_crm_pass'); showLogin((res && res.error) || 'Ошибка'); return; }
+      S.orders = res.orders || []; S.managers = res.managers || [];
+      $('#login').hidden = true; $('#app').hidden = false;
+      $('#upd').textContent = 'обновлено ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      if (first) fillMgr();
+      render();
+      if (S.cur) { var o = find(S.cur); if (o && !$('#panel').classList.contains('dirty')) openPanel(o); }
+    }).catch(function () { $('#upd').textContent = 'нет связи с сервером'; });
+  }
+  function showLogin(err) { $('#app').hidden = true; $('#login').hidden = false; $('#lerr').textContent = err || ''; }
+  function find(id) { return S.orders.filter(function (o) { return o.order_id === id; })[0]; }
+  function fillMgr() { $('#mgr').innerHTML = '<option value="">Все менеджеры</option><option value="-">Без менеджера</option>' + S.managers.map(function (m) { return '<option value="' + esc(m.user_id) + '">' + esc(m.name) + '</option>'; }).join(''); }
+  function inPeriod(o) {
+    var p = $('#period').value; if (!p) return true;
+    var d = new Date(o.created);
+    if (p === 'month') { var n = new Date(); return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth(); }
+    return Date.now() - d.getTime() < parseInt(p, 10) * 86400000;
+  }
+  function render() {
+    var base = S.orders.filter(inPeriod);
+    var cnt = function (f) { return base.filter(f).length; };
+    var sold = base.filter(function (o) { return o.status === 'sold'; });
+    var sum = sold.reduce(function (s, o) { return s + (parseInt(String(o.amount || '').replace(/\D/g, ''), 10) || 0); }, 0);
+    $('#tiles').innerHTML = [['Всего заявок', base.length], ['Новые', cnt(function (o) { return o.status === 'new'; })], ['В работе', cnt(function (o) { return o.status === 'work' || o.status === 'callback'; })], ['Продано', sold.length], ['Сумма продаж', money(sum) || '0 ₽']]
+      .map(function (t) { return '<div class="tile"><span class="caps">' + t[0] + '</span><b>' + t[1] + '</b></div>'; }).join('');
+    var chips = [['open', 'Открытые'], ['all', 'Все'], ['new', 'Новые'], ['work', 'В работе'], ['callback', 'Перезвонить'], ['sold', 'Продано'], ['lost', 'Отказ']];
+    $('#chips').innerHTML = chips.map(function (c) { return '<button class="chip' + (S.status === c[0] ? ' on' : '') + '" data-st="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+    var q = $('#q').value.trim().toLowerCase(), mg = $('#mgr').value;
+    var list = base.filter(function (o) {
+      if (S.status === 'open' && ['new', 'work', 'callback'].indexOf(o.status) < 0) return false;
+      if (S.status !== 'open' && S.status !== 'all' && o.status !== S.status) return false;
+      if (mg === '-' && o.manager_id) return false;
+      if (mg && mg !== '-' && String(o.manager_id) !== mg) return false;
+      if (q && [o.order_id, o.name, o.phone, o.product, o.comment, o.note, o.manager_name].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); });
+    $('#rows').innerHTML = list.map(function (o) {
+      return '<tr class="row" data-id="' + esc(o.order_id) + '"><td><b>' + esc(o.order_id) + '</b><div class="small">' + dt(o.created) + '</div></td>' +
+        '<td><span class="st ' + o.status + '">' + (ST[o.status] || o.status) + '</span>' + (o.status === 'callback' && o.remind_at ? '<div class="small">' + dt(o.remind_at) + '</div>' : '') + '</td>' +
+        '<td>' + esc(o.name) + '<div class="small">' + esc(o.phone) + (o.context ? ' · ' + esc(o.context) : '') + '</div></td>' +
+        '<td class="hide-m prod">' + esc(String(o.product || '').slice(0, 90)) + '</td>' +
+        '<td class="hide-m">' + esc(o.manager_name || '—') + '</td><td class="hide-m">' + esc(money(o.amount)) + '</td></tr>';
+    }).join('');
+    $('#empty').hidden = list.length > 0;
+  }
+  function openPanel(o) {
+    S.cur = o.order_id;
+    var hist = []; try { hist = JSON.parse(o.history || '[]'); } catch (e) {}
+    var link = o.product_id ? SITE + 'product.html?id=' + encodeURIComponent(o.product_id) : '';
+    var rem = o.remind_at ? new Date(new Date(o.remind_at).getTime() + 3 * 3600000).toISOString().slice(0, 16) : '';
+    $('#pin').innerHTML = '<button class="x" id="close">×</button>' +
+      '<p class="caps" style="margin:0 0 6px">Заявка № ' + esc(o.order_id) + ' · ' + dt(o.created) + '</p>' +
+      '<h1 style="font-size:26px;margin-bottom:6px">' + esc(o.name || 'Без имени') + '</h1>' +
+      '<p style="margin:0 0 4px"><a href="tel:' + esc(String(o.phone).replace(/[^\d+]/g, '')) + '">' + esc(o.phone) + '</a>' + (o.context ? ' · связь: ' + esc(o.context) : '') + '</p>' +
+      (o.img ? '<img src="' + esc(o.img) + '" alt="" style="width:120px;margin:12px 0;background:var(--ivory)">' : '') +
+      (o.product ? '<p>' + (link ? '<a href="' + link + '" target="_blank">' + esc(o.product) + '</a>' : esc(o.product)) + '</p>' : '') +
+      (o.comment ? '<p class="small">Комментарий клиента: ' + esc(o.comment) + '</p>' : '') +
+      '<label class="field"><span>Статус</span><select id="f-status">' + Object.keys(ST).map(function (k) { return '<option value="' + k + '"' + (o.status === k ? ' selected' : '') + '>' + ST[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Менеджер</span><select id="f-mgr"><option value="">— нет —</option>' + S.managers.map(function (m) { return '<option value="' + esc(m.user_id) + '"' + (String(o.manager_id) === String(m.user_id) ? ' selected' : '') + '>' + esc(m.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Перезвонить (МСК)</span><input id="f-rem" type="datetime-local" value="' + rem + '"></label>' +
+      '<label class="field"><span>Сумма продажи, ₽</span><input id="f-amount" inputmode="numeric" value="' + esc(o.amount) + '"></label>' +
+      '<label class="field"><span>Заметки</span><textarea id="f-note" rows="4">' + esc(o.note) + '</textarea></label>' +
+      '<button class="btn" id="save" style="width:100%">Сохранить</button><p class="err" id="perr"></p>' +
+      '<div class="hist"><p class="caps">История</p>' + hist.slice().reverse().map(function (h) { return '<div>' + dt(h.t) + ' — ' + esc(h.who ? h.who + ': ' : '') + esc(h.e) + '</div>'; }).join('') + '</div>';
+    $('#panel').classList.add('open'); $('#panel').classList.remove('dirty');
+    $('#pin').oninput = function () { $('#panel').classList.add('dirty'); };
+    $('#close').onclick = function () { $('#panel').classList.remove('open', 'dirty'); S.cur = null; };
+    $('#save').onclick = function () {
+      var remV = $('#f-rem').value;
+      var remIso = remV ? new Date(remV + ':00+03:00').toISOString() : '';
+      var f = { status: $('#f-status').value, manager_id: $('#f-mgr').value, amount: $('#f-amount').value, note: $('#f-note').value };
+      if (remIso !== (o.remind_at || '')) f.remind_at = remIso;
+      $('#save').disabled = true; $('#perr').textContent = '';
+      call({ action: 'update', order_id: o.order_id, fields: f }).then(function (res) {
+        $('#save').disabled = false;
+        if (!res || !res.ok) { $('#perr').textContent = (res && res.error) || 'Ошибка'; return; }
+        var i = S.orders.findIndex(function (x) { return x.order_id === o.order_id; });
+        if (i > -1 && res.order) S.orders[i] = res.order;
+        render(); openPanel(res.order || o);
+        $('#perr').textContent = 'Сохранено ✓';
+      }).catch(function () { $('#save').disabled = false; $('#perr').textContent = 'Нет связи с сервером'; });
+    };
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-st]'); if (c) { S.status = c.dataset.st; render(); return; }
+    var r = e.target.closest('tr.row'); if (r) { var o = find(r.dataset.id); if (o) openPanel(o); }
+  });
+  ['#q', '#mgr', '#period'].forEach(function (s) { $(s).addEventListener('input', render); });
+  $('#enter').onclick = function () { localStorage.setItem('lux_crm_pass', $('#pass').value.trim()); load(true); };
+  $('#pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#enter').click(); });
+  $('#refresh').onclick = function () { load(false); };
+  $('#logout').onclick = function () { localStorage.removeItem('lux_crm_pass'); showLogin(''); };
+  if (pass()) load(true); else showLogin('');
+  setInterval(function () { if (!$('#app').hidden) load(false); }, 60000);
+})();
+</script>
+</body>
+</html>

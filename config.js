@@ -66,11 +66,11 @@ window.SITE = {
   },
 
   // Куда отправляется заявка (PHP-скрипт на хостинге, отправляет в Telegram-бота)
-  orderEndpoint: 'send.php',
+  orderEndpoint: 'https://n8n.denzza.online/webhook/lux-order',
 
   // Демо-режим формы: true — заявка никуда не отправляется, просто показывается «Заявка отправлена».
   // Когда сайт будет на хостинге с PHP и настроен Telegram-бот (config.php) — поставьте false.
-  demoForm: true
+  demoForm: false
 };
 
 /* Контакты из settings.json — их можно менять в админке (не трогать) */
