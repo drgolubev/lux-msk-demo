@@ -81,15 +81,18 @@
     g.addEventListener('click', function (e) {
       var ph = e.target.closest('.card__ph'); if (!ph) return;
       var z = L.$('#zoom');
-      z.innerHTML = p.images.map(function (b) { return '<img src="' + L.img(b, 900) + '" alt="">'; }).join('');
+      z.innerHTML = p.images.map(function (b) { return '<img src="' + L.img(b, 1200) + '" alt="">'; }).join('');
       L.open(z);
       var t = z.querySelectorAll('img')[+ph.dataset.i];
       setTimeout(function () { t && t.scrollIntoView(); }, 30);
     });
 
     // похожие
+    // сначала тот же тип вещи, потом та же категория, внутри — тот же бренд; порядок свой для каждого товара
+    var seed = function (x) { var h = 0, k = x.id + p.id; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0; return h; };
+    var score = function (x) { return (x.category === p.category ? 4 : 0) + (x.type && x.type === p.type ? 2 : 0) + (x.brand === p.brand ? 1 : 0); };
     var rel = all.filter(function (x) { return x.id !== p.id && x.section === p.section; });
-    rel.sort(function (a, b) { return (b.category === p.category) - (a.category === p.category); });
+    rel.sort(function (a, b) { return score(b) - score(a) || seed(a) - seed(b); });
     L.$('#related').innerHTML = rel.slice(0, 4).map(function (x) { return L.card(x); }).join('');
     L.reveal();
   });

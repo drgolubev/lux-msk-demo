@@ -3,7 +3,7 @@
   var SEC = { women: N.women, men: N.men, all: K.allSections };
 
   var st = {
-    section: P('section') || ((P('q') || P('brand') || P('fav')) ? 'all' : L.section()),
+    section: SEC[P('section')] ? P('section') : ((P('q') || P('brand') || P('fav')) ? 'all' : L.section()),
     category: P('category') || '',
     type: P('type') || '',
     brands: P('brand') ? P('brand').split(',') : [],
@@ -13,6 +13,7 @@
     fav: P('fav') === '1',
     sort: P('sort') || ''
   };
+  if (!st.category) st.type = ''; // «Тип» есть только внутри категории
   var all = [];
 
   function syncURL() {
@@ -64,15 +65,15 @@
     all.filter(function (p) { return match(p, { type: 1 }); }).forEach(function (p) { typeCount[p.type] = (typeCount[p.type] || 0) + 1; });
     types = types.filter(function (t) { return typeCount[t.id] || st.type === t.id; });
 
-    var sizeSet = [];
+    var sizeSet = st.sizes.slice(); // выбранные размеры видны всегда — чтобы их можно было снять
     all.filter(function (p) { return match(p, { sizes: 1 }); }).forEach(function (p) {
       p.sizes.forEach(function (s) { if (s !== 'Один размер' && sizeSet.indexOf(s) < 0) sizeSet.push(s); });
     });
-    var order = ['XS', 'S', 'M', 'L', 'XL'];
+    var order = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', '4XL', '5XL', '6XL'];
     sizeSet.sort(function (a, b) {
       var ia = order.indexOf(a), ib = order.indexOf(b);
       if (ia > -1 || ib > -1) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-      return parseFloat(a) - parseFloat(b);
+      return (parseFloat(a) || 0) - (parseFloat(b) || 0) || (a < b ? -1 : a > b ? 1 : 0);
     });
 
     return '<form onsubmit="return false"><div class="fgroup"><h5>' + K.search + '</h5><input class="fsearch" name="q" type="search" value="' + L.esc(st.q) + '" placeholder="' + N.searchPlaceholder + '"></div>' +
@@ -90,10 +91,11 @@
     if (changed.name === 'q') st.q = changed.value.trim();
     var sec = g('section').filter(function (i) { return i.checked; })[0]; if (sec) st.section = sec.value;
     var cat = g('category').filter(function (i) { return i.checked; })[0];
-    if (cat && cat.value !== st.category) { st.category = cat.value; st.type = ''; }
+    var catChanged = cat && cat.value !== st.category;
+    if (catChanged) { st.category = cat.value; st.type = ''; }
     else { var ty = g('type').filter(function (i) { return i.checked; })[0]; if (ty) st.type = ty.value; }
     st.brands = g('brand').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
-    st.sizes = g('size').filter(function (i) { return i.checked; }).map(function (i) { return i.value; });
+    st.sizes = catChanged ? [] : g('size').filter(function (i) { return i.checked; }).map(function (i) { return i.value; }); // у обуви и одежды разные размеры
     var nw = g('new')[0]; if (nw) st.isNew = nw.checked;
   }
 
@@ -144,7 +146,7 @@
     if (list.length) {
       // в категории без выбранного типа и без сортировки — заголовки групп («Верхняя одежда», «Свитеры и кардиганы»…)
       var heads = st.category && !st.type && !st.sort && !st.q, prev = null;
-      L.$('#grid').innerHTML = list.map(function (p) {
+      var chunks = list.map(function (p) {
         var h = '';
         if (heads && p.type !== prev) {
           prev = p.type;
@@ -152,8 +154,10 @@
           if (tt) h = '<h3 class="grid-group" style="grid-column:1/-1;margin:0;padding:0 0 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase">' + L.esc(tt) + '</h3>';
         }
         return h + L.card(p, { sizes: sizes });
-      }).join('');
+      });
+      showChunks(chunks);
     } else {
+      showChunks(null);
       var brand = st.brands.length === 1 ? st.brands[0] : '';
       L.$('#grid').innerHTML = st.fav
         ? '<div class="empty"><h2 class="display h-m">' + K.favEmptyTitle + '</h2><p class="lead">' + K.favEmptyText + '</p><a class="link" href="catalog.html">' + K.favEmptyLink + '</a></div>'
@@ -169,6 +173,33 @@
     }
     L.$('#f-apply').textContent = K.show + ' ' + plural(list.length);
     syncURL();
+  }
+
+  // карточки выводим порциями по мере прокрутки — так каталог из тысячи вещей не тормозит на телефоне
+  var PAGE = 48, rest = [], more = null;
+  var moreObs = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) addChunk();
+  }, { rootMargin: '1200px 0px' }) : null;
+  function addChunk() {
+    if (!rest.length) return;
+    var html = rest.splice(0, PAGE).join('');
+    if (more) more.insertAdjacentHTML('beforebegin', html); else L.$('#grid').insertAdjacentHTML('beforeend', html);
+    if (!rest.length && more) { if (moreObs) moreObs.unobserve(more); more.remove(); more = null; }
+    else if (more && moreObs && more.getBoundingClientRect().top < window.innerHeight + 1200) requestAnimationFrame(addChunk);
+  }
+  function showChunks(chunks) {
+    if (more && moreObs) moreObs.unobserve(more);
+    more = null; rest = [];
+    if (!chunks) return;
+    L.$('#grid').innerHTML = chunks.slice(0, PAGE).join('');
+    rest = chunks.slice(PAGE);
+    if (!rest.length) return;
+    more = document.createElement('div');
+    more.style.cssText = 'grid-column:1/-1;text-align:center;padding:10px 0 30px';
+    more.innerHTML = '<button class="link" type="button" style="background:none;border:0;cursor:pointer;font:inherit">Показать ещё</button>';
+    more.querySelector('button').addEventListener('click', addChunk);
+    L.$('#grid').appendChild(more);
+    if (moreObs) moreObs.observe(more);
   }
 
   function onChange(e) {

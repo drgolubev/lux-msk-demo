@@ -32,8 +32,10 @@
   function brandMark(name) { return esc(name); }
 
   /* section (Женское / Мужское) remembered between pages */
-  function section() { return param('section') || localStorage.getItem('lr_section') || 'women'; }
-  function setSection(s) { localStorage.setItem('lr_section', s); }
+  // только «women» / «men»: значение из ссылки попадает в разметку, поэтому чужое не принимаем
+  function okSec(s) { return s === 'women' || s === 'men' ? s : ''; }
+  function section() { var s = okSec(param('section')); if (s) return s; try { s = okSec(localStorage.getItem('lr_section')); } catch (e) {} return s || 'women'; }
+  function setSection(s) { if (okSec(s)) try { localStorage.setItem('lr_section', s); } catch (e) {} }
 
   /* ---------- favorites ---------- */
   function favs() { try { return JSON.parse(localStorage.getItem('lr_favs') || '[]'); } catch (e) { return []; } }
@@ -52,11 +54,32 @@
   /* ---------- products ---------- */
   var _p;
   function products() {
-    if (!_p) _p = fetch('products.json', { cache: 'no-cache' }).then(function (r) { return r.json(); });
+    if (!_p) {
+      _p = fetch('products.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      _p.catch(loadFailed);
+    }
     return _p;
   }
-  function img(base, w) { base = /^https?:/i.test(base) ? base : String(base || '').replace(/^\/+/, ''); return /\.(jpe?g|png|webp|gif|avif)$/i.test(base) ? base : base + '-' + w + '.webp'; }
-  function srcset(base) { var b = img(base, 600); return /-600\.webp$/.test(b) ? b + ' 600w, ' + img(base, 900) + ' 900w' : b; }
+  // каталог не загрузился (нет сети и т.п.) — честно сказать и дать связаться, а не показывать пустую страницу
+  function loadFailed() {
+    if ($('.load-fail')) return;
+    var m = document.createElement('div');
+    m.className = 'load-fail';
+    m.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#1d1c1a;color:#fff;padding:14px 20px;font-size:14px;max-width:calc(100% - 32px);text-align:center';
+    m.innerHTML = 'Не удалось загрузить каталог. <a href="" style="color:#fff;border-bottom:1px solid">Обновить страницу</a> или написать нам в <a href="' + tgLink() + '" target="_blank" rel="noopener" style="color:#fff;border-bottom:1px solid">Telegram</a>.';
+    document.body.appendChild(m);
+  }
+  // фото товаров brand-msk лежат облегчёнными копиями: <имя>-600.webp (карточки) и <имя>-1200.webp (страница товара)
+  var BM = /^(assets\/products\/bm\/.+)\.jpg$/i;
+  function img(base, w) {
+    base = /^https?:/i.test(base) ? base : String(base || '').replace(/^\/+/, '');
+    var m = base.match(BM); if (m) return m[1] + (w <= 600 ? '-600' : '-1200') + '.webp';
+    return /\.(jpe?g|png|webp|gif|avif)$/i.test(base) ? base : base + '-' + w + '.webp';
+  }
+  function srcset(base) {
+    if (BM.test(String(base || '').replace(/^\/+/, ''))) return img(base, 600) + ' 600w, ' + img(base, 1200) + ' 1200w';
+    var b = img(base, 600); return /-600\.webp$/.test(b) ? b + ' 600w, ' + img(base, 900) + ' 900w' : b;
+  }
 
   function card(p, opts) {
     opts = opts || {};
@@ -111,7 +134,7 @@
         '<div class="header__tabs">' + tabs + '</div>' +
       '</div><nav class="nav">' + nav + '</nav></header>' +
       '<div class="search" role="dialog" aria-label="' + N.search + '"><button class="x js-close" aria-label="' + N.close + '">' + ICON.close + '</button>' +
-        '<form action="catalog.html"><input type="hidden" name="section" value="' + sec + '"><input name="q" type="search" placeholder="' + N.searchPlaceholder + '" autocomplete="off" aria-label="' + N.search + '">' +
+        '<form action="catalog.html"><input type="hidden" name="section" value="all"><input name="q" type="search" placeholder="' + N.searchPlaceholder + '" autocomplete="off" aria-label="' + N.search + '">' +
         '<div class="hint">' + ['Сумки', 'Кашемир', 'Loro Piana', 'Saint Laurent', 'Обувь'].map(function (h) { return '<a href="catalog.html?q=' + encodeURIComponent(h) + '">' + h + '</a>'; }).join('') + '</div></form></div>' +
       '<div class="mmenu" role="dialog" aria-label="' + N.menu + '"><button class="x js-close" style="top:14px" aria-label="' + N.close + '">' + ICON.close + '</button>' +
         '<a class="logo" href="index.html" style="align-self:flex-start;font-size:30px;padding-left:0">' + logoHTML() + '</a>' +
@@ -158,7 +181,9 @@
     return '<form class="js-lead" novalidate>' +
       '<h2 class="display h-m" style="margin:0 0 30px">' + (o.title || F.orderTitle) + '</h2>' + mini +
       '<input type="hidden" name="context" value="' + esc(o.context || '') + '">' +
-      (o.product ? '<input type="hidden" name="product_id" value="' + esc(o.product.id) + '"><input type="hidden" name="img" value="' + esc(o.product.images[0]) + '">' : '') +
+      (o.product ? '<input type="hidden" name="product_id" value="' + esc(o.product.id) + '"><input type="hidden" name="img" value="' + esc(img(o.product.images[0], 1200)) + '"><input type="hidden" name="price" value="' + esc(o.product.price) + '">' : '') +
+      // ловушка для спам-ботов: человек это поле не видит и не заполняет
+      '<label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>' +
       (o.size ? '<input type="hidden" name="size" value="' + esc(o.size) + '">' : '') +
       '<label class="field"><span>' + F.name + '</span><input name="name" autocomplete="name" required></label>' +
       '<label class="field"><span>' + F.phone + '</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>' +
@@ -185,11 +210,12 @@
       if (d[0] === '8') d = '7' + d.slice(1);
       if (d[0] !== '7') d = '7' + d;
       d = d.slice(0, 11);
+      // разделитель ставим, только когда после него уже есть цифра, — иначе Backspace «застревает»
       var r = '+7';
       if (d.length > 1) r += ' (' + d.slice(1, 4);
-      if (d.length >= 4) r += ') ' + d.slice(4, 7);
-      if (d.length >= 7) r += '-' + d.slice(7, 9);
-      if (d.length >= 9) r += '-' + d.slice(9, 11);
+      if (d.length > 4) r += ') ' + d.slice(4, 7);
+      if (d.length > 7) r += '-' + d.slice(7, 9);
+      if (d.length > 9) r += '-' + d.slice(9, 11);
       inp.value = r;
     });
   }
@@ -217,8 +243,10 @@
           n.innerHTML = F.fail.replace('Telegram', '<a href="' + tgLink('Здравствуйте. ' + (data.context || '') + ' ' + (data.comment || '')) + '" style="border-bottom:1px solid">Telegram</a>') + ' ' + esc(C.phone) + '.';
         };
         if (S.demoForm) { done(); return; }
-        fetch(S.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { return r.json(); })
+        var ctl = window.AbortController ? new AbortController() : null;
+        if (ctl) setTimeout(function () { ctl.abort(); }, 20000);
+        fetch(S.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (res) { if (res && res.ok === false) fail(); else done(); })
           .catch(fail);
       });

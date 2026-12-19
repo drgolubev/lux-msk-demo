@@ -93,14 +93,19 @@ tr.row:hover td{background:var(--ivory)}
   }
   function load(first) {
     return call({ action: 'list' }).then(function (res) {
-      if (!res || !res.ok) { localStorage.removeItem('lux_crm_pass'); showLogin((res && res.error) || 'Ошибка'); return; }
+      if (!res || !res.ok) {
+        var err = (res && res.error) || 'Ошибка сервера';
+        if (err === 'Неверный пароль') localStorage.removeItem('lux_crm_pass');
+        if (first || err === 'Неверный пароль') showLogin(err); else $('#upd').textContent = err;
+        return;
+      }
       S.orders = res.orders || []; S.managers = res.managers || [];
       $('#login').hidden = true; $('#app').hidden = false;
       $('#upd').textContent = 'обновлено ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       if (first) fillMgr();
       render();
       if (S.cur) { var o = find(S.cur); if (o && !$('#panel').classList.contains('dirty')) openPanel(o); }
-    }).catch(function () { $('#upd').textContent = 'нет связи с сервером'; });
+    }).catch(function () { if (first) showLogin('Нет связи с сервером. Попробуйте ещё раз через минуту.'); else $('#upd').textContent = 'нет связи с сервером'; });
   }
   function showLogin(err) { $('#app').hidden = true; $('#login').hidden = false; $('#lerr').textContent = err || ''; }
   function find(id) { return S.orders.filter(function (o) { return o.order_id === id; })[0]; }
